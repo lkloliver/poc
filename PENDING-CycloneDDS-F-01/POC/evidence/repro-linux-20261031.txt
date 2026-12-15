@@ -1,0 +1,58 @@
+==== F-01 Linux 独立复现（2026-10-31，Ubuntu x86_64，CycloneDDS 11.0.1 @ e54e991f）====
+构建：Debug 与 Release 两棵树 + tools/wp1_seqno_poc.c（Linux 适配：lo 接口、.so 链接）
+
+== Debug / heartbeat（首心跳即断言中止）==
+STATE initial last_seq=0 last_fragnum=4294967295 have_seen_heartbeat=0 reorder_next=1 reliable_readers=1
+INJECT kind=heartbeat seq=18446744073709551615
+wp1_seqno_poc: /root/cdds1101/src/core/ddsi/src/ddsi_receive.c:1327: handle_Heartbeat: Assertion `gap_end_seq >= firstseq' failed.
+
+== Debug / heartbeatfrag（会话建立后毒化 + 合法心跳不可恢复 + nackmap 钳制现场）==
+STATE initial last_seq=0 last_fragnum=4294967295 have_seen_heartbeat=0 reorder_next=1 reliable_readers=1
+INJECT kind=heartbeat seq=1 baseline=true
+STATE after_baseline last_seq=1 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+INJECT kind=heartbeatfrag seq=18446744073709551615
+STATE after_high last_seq=18446744073709551615 last_fragnum=0 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+INJECT kind=heartbeat seq=2 followup=true
+1793446075.026502 [0] wp1_seqno_: ddsi_reorder_nackmap: incorrect max sequence number supplied (maxseq 18446744073709551615 base 1)
+STATE after_valid_followup last_seq=18446744073709551615 last_fragnum=0 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+
+== Debug / control（对照干净）==
+STATE initial last_seq=0 last_fragnum=4294967295 have_seen_heartbeat=0 reorder_next=1 reliable_readers=1
+INJECT kind=heartbeat seq=1 baseline=true
+STATE after_baseline last_seq=1 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+INJECT kind=heartbeat seq=2 followup=true
+STATE after_valid_followup last_seq=2 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+
+== Release / heartbeat（无断言，纯毒化）==
+STATE initial last_seq=0 last_fragnum=4294967295 have_seen_heartbeat=0 reorder_next=1 reliable_readers=1
+INJECT kind=heartbeat seq=18446744073709551615
+STATE after_high last_seq=18446744073709551615 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=1 reliable_readers=1
+INJECT kind=heartbeat seq=1 followup=true
+STATE after_valid_followup last_seq=18446744073709551615 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=1 reliable_readers=1
+
+== Release / heartbeatfrag POC_TRACE（ACKNACK 差分·毒化侧）==
+STATE initial last_seq=0 last_fragnum=4294967295 have_seen_heartbeat=0 reorder_next=1 reliable_readers=1
+INJECT kind=heartbeat seq=1 baseline=true
+STATE after_baseline last_seq=1 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+INJECT kind=heartbeatfrag seq=18446744073709551615
+1793446075.052841 [0]        tev: acknack 1103e3b:4c669ca6:2869f2b9:207 -> 1015c45:1f8c14b5:df19b3bd:80000002: F#1:1/0:
+STATE after_high last_seq=18446744073709551615 last_fragnum=0 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+INJECT kind=heartbeat seq=2 followup=true
+STATE after_valid_followup last_seq=18446744073709551615 last_fragnum=0 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+STATE after_ack_window last_seq=18446744073709551615 last_fragnum=0 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+
+== Release / control POC_TRACE（ACKNACK 差分·对照侧）==
+STATE initial last_seq=0 last_fragnum=4294967295 have_seen_heartbeat=0 reorder_next=1 reliable_readers=1
+INJECT kind=heartbeat seq=1 baseline=true
+STATE after_baseline last_seq=1 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+INJECT kind=heartbeat seq=2 followup=true
+1793446075.114551 [0]        tev: acknack 1102fb3:51247efc:ef4c7537:207 -> 1015c45:1f8c14b5:df19b3bd:80000002: F#1:1/1:1
+STATE after_valid_followup last_seq=2 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+STATE after_ack_window last_seq=2 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+
+== 结论 ==
+1) Debug 首心跳死于 ddsi_receive.c:1327 断言（与分析行号一致）
+2) HEARTBEAT_FRAG 毒化：last_seq=18446744073709551615，合法后续心跳无法拉回
+3) radmin 钳制分支现场报错：incorrect max sequence number supplied (maxseq 18446744073709551615 base 1)
+4) ACKNACK 差分：毒化侧 F#1:1/0:（零位空 ACK）对照侧 F#1:1/2:11（NACK 位图）
+5) control 全程正常（last_seq 1→2）

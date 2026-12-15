@@ -1,0 +1,16 @@
+## mx_ski_probe：同一张自签根解析两份，用受信那份认证“对端”那份（自签根不带 AKI）
+=== mxski/three_rsa/root.pem
+key type (1 RSA, 3 ECC): 1; sc SKI len=20 AKI len=0; ic SKI len=20 AKI len=0
+before: sigLen=256 bytes: 8b 43 11 f2 6c e0 1d fe
+after:  sigLen=256 bytes: 00 01 ff ff ff ff ff ff
+psX509AuthenticateCert rc=0 authStatus=-39 (1 PASS, -34 FAIL_SIG, -37 FAIL_AUTHKEY)
+=== mxski/three_ec/root.pem
+key type (1 RSA, 3 ECC): 3; sc SKI len=20 AKI len=0; ic SKI len=20 AKI len=0
+before: sigLen=71 bytes: 30 45 02 20 5b 83 11 57
+after:  sigLen=71 bytes: 30 45 02 20 5b 83 11 57
+psX509AuthenticateCert rc=0 authStatus=1 (1 PASS, -34 FAIL_SIG, -37 FAIL_AUTHKEY)
+=== v3_rsa_ski_aki/root.pem（带自指 AKI）
+key type (1 RSA, 3 ECC): 1; sc SKI len=20 AKI len=20; ic SKI len=20 AKI len=20
+before: sigLen=256 bytes: 5f 4b f6 5a 54 46 17 95
+after:  sigLen=256 bytes: 00 01 ff ff ff ff ff ff
+psX509AuthenticateCert rc=0 authStatus=1 (1 PASS, -34 FAIL_SIG, -37 FAIL_AUTHKEY)

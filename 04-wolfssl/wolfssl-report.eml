@@ -1,0 +1,792 @@
+X-Unsent: 1
+To: wolfSSL Security <secure@wolfssl.com>
+Subject: [Vulnerability Report] Malformed NameConstraints bases are stored
+ without validation and never match: excluded subtrees are silently bypassed
+ (wolfCrypt X.509, default build)
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============2427500267868149685=="
+
+--===============2427500267868149685==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello wolfSSL security team,
+
+Below is a vulnerability report for wolfSSL / wolfCrypt, filled in with your
+SECURITY-REPORT-TEMPLATE.md. The reproducer is attached as
+wolfssl-name-constraints-malformed-base.tar.gz.
+
+Regards,
+Kailin Liu
+
+==========================================================================
+wolfSSL Vulnerability Report
+==========================================================================
+
+1. Reporter Information
+-----------------------
+Name or handle: Kailin Liu
+Contact email: the sender address of this message
+Preferred credit text: Kailin Liu
+
+Prior reports: none.
+
+2. Affected Components
+----------------------
+Product: wolfSSL / wolfCrypt -- X.509 name-constraint validation during
+certificate chain verification (wolfcrypt/src/asn.c). Reachable through the
+native API and through the OpenSSL compatibility layer.
+
+Versions tested: 5.9.4 (tag v5.9.4-stable, commit
+3c5eead44904df64e6a5a1f4ebdce377d35a849a) and a snapshot of master taken on
+2026-12-13. Both show the behaviour described below; the master line numbers
+are given in Section 3 next to the 5.9.4 ones.
+
+Build configuration: reachable in a default ./configure build (no options;
+IGNORE_NAME_CONSTRAINTS is not defined in the generated options.h). Also
+verified with ./configure --enable-opensslextra for the compatibility layer.
+Environment: x86_64 Linux, gcc 13.3.0.
+
+3. Defect Location
+------------------
+Source file: wolfcrypt/src/asn.c
+
+Function names: DecodeSubtreeGeneralName() (parse side);
+wolfssl_local_MatchIpSubnet(), wolfssl_local_MatchBaseName(),
+wolfssl_local_MatchDnsNameConstraint(),
+wolfssl_local_MatchUriNameConstraint() (match side).
+
+Line numbers (5.9.4 / master):
+
+  wolfcrypt/src/asn.c:21927 / 23158    DecodeSubtreeGeneralName(): copies the
+                                       GeneralSubtree base without checking
+                                       its length or syntax
+  wolfcrypt/src/asn.c:19877 / 21003     wolfssl_local_MatchIpSubnet():
+                                       if (constraintSz != ipSz * 2) return 0;
+  wolfcrypt/src/asn.c:19390 / 20403     wolfssl_local_MatchBaseName(): an rfc822
+                                       base starting with '@' -> return 0
+                                       (comment: "invalid")
+  wolfcrypt/src/asn.c:20136 / 21289     ConfirmNameConstraints(): a constraint
+                                       that returns 0 is treated as "no match"
+
+Defect type and technical description: certificate validation bypass (name
+constraints not enforced). A critical NameConstraints extension is supposed
+to be honoured or the certificate rejected; RFC 5280 section 4.2.1.10 also
+fixes the encoding of an iPAddress base at 8 or 32 octets. wolfSSL stores any
+base in DecodeSubtreeGeneralName() without validating it. The matching
+functions cannot compare a malformed base, and each of them signals that by
+returning 0, the same value they return for "no match". A malformed base in
+excludedSubtrees therefore never matches anything and the leaf is accepted;
+the same base in permittedSubtrees rejects every name of that type. The
+verifier neither enforces nor rejects the extension.
+
+Shapes reproduced (constraint on a path-internal intermediate; all in the
+default build through the native API, the three iPAddress shapes also over
+TLS):
+
+  excludedSubtrees base                          leaf SAN                       result
+  iPAddress, 5 octets                            iPAddress 10.66.99.1          accepted (must reject)
+  iPAddress, 16 octets                           iPAddress 10.66.99.1          accepted
+  iPAddress, 4 octets (bare address, no mask)    iPAddress 10.66.99.1          accepted
+  uniformResourceIdentifier "example.com:443"    URI https://example.com/      accepted
+  dNSName "example.com:443"                      dNSName example.com           accepted
+  rfc822Name "@example.com"                      rfc822Name user@example.com   accepted
+  rfc822Name "example.com:443"                   rfc822Name user@example.com   accepted
+
+Controls with the same chain: well-formed 8-octet iPAddress base, URI base
+"example.com" and dNSName base "example.com" are enforced (verification fails
+with -198, "Name Constraint error"); a URI base for an unrelated host accepts
+the leaf. A 5-octet base next to a well-formed one is dropped individually,
+the well-formed one still applies.
+
+4. Reachability from a wolfSSL Integration
+------------------------------------------
+Documented integration: TLS 1.2 / TLS 1.3 peer-certificate validation. A
+client that loads a CA with wolfSSL_CTX_load_verify_locations() and calls
+wolfSSL_connect() (or a server verifying client certificates) receives the
+peer chain, including the intermediate that carries the malformed constraint.
+Verified with the stock examples/server and examples/client of the 5.9.4
+tree and through the OpenSSL compatibility layer (X509_verify_cert()).
+
+Byte-flow trace (5.9.4, TLS 1.2 client; the TLS 1.3 record path enters
+ProcessPeerCerts from DoTls13Certificate, tls13.c:12334):
+
+  peer bytes via wolfSSL_connect() / wolfSSL_read()
+  -> ProcessReply            src/internal.c:26559
+  -> DoProcessReplyEx        src/internal.c:25588
+  -> DoHandShakeMsg          src/internal.c:20987
+  -> DoHandShakeMsgType      src/internal.c:20634   (call at 20881)
+  -> DoCertificate           src/internal.c:19623
+  -> ProcessPeerCerts        src/internal.c:18200   (call at 16981)
+  -> ParseCertRelative       wolfcrypt/src/asn.c:25101
+  -> DecodeNameConstraints   wolfcrypt/src/asn.c:22133
+  -> DecodeSubtreeGeneralName wolfcrypt/src/asn.c:21927   (defect 1: base stored unchecked)
+  -> ConfirmNameConstraints  wolfcrypt/src/asn.c:20136  (call at 25910)
+  -> IsInExcludedList        wolfcrypt/src/asn.c:20044
+  -> wolfssl_local_MatchIpSubnet wolfcrypt/src/asn.c:19866 (defect 2: line 19877 returns 0)
+
+Compatibility layer: wolfSSL_X509_verify_cert src/x509_str.c:942 ->
+X509StoreVerifyCert src/x509_str.c:569 -> wolfSSL_CertManagerVerifyBuffer
+(src/x509_str.c:580) -> the same ParseCertRelative path.
+
+5. Attacker Model
+-----------------
+Attacker position: holder of the private key of a (sub-)CA certificate that
+is issued by a CA trusted by the victim and carries a critical NameConstraints
+extension with a malformed base -- a compromised or malicious sub-CA, as in
+CVE-2026-5263. The victim is any wolfSSL client or server that trusts the
+issuing CA; the attacker presents its leaf certificate over the network,
+unauthenticated.
+
+Prerequisites: a CA-issued certificate that contains the malformed
+constraint. This happens when a CA profile encoder mis-encodes a constraint
+(for example a bare 4-octet iPAddress, which is the same encoding as an
+iPAddress SAN) or when the CA copies extension content from a CSR. No
+wolfSSL build option, API misuse or user interaction is required.
+
+New capability gained: before exploitation the sub-CA's leaves for the
+excluded names are rejected by wolfSSL (-198); afterwards they are accepted
+as valid, i.e. the sub-CA can issue for names the issuing CA excluded, and
+wolfSSL authenticates them.
+
+Realistic deployment context: private / enterprise PKIs in which a parent CA
+constrains sub-CAs with iPAddress or dNSName exclusions, and wolfSSL-based
+clients, devices or gateways verify the issued certificates -- for example a
+sub-CA that is excluded from a management or control-network address range.
+
+6. Security Impact
+------------------
+Primary security property impacted: Authenticity -- certificate validation
+bypass / name-constraint bypass
+
+  [ ] Integrity
+  [x] Authenticity
+  [ ] Confidentiality of secret material
+  [ ] Availability
+
+Justification: the constraint in the intermediate is the only thing that
+keeps the sub-CA inside the names its issuer allows. Because the malformed
+base is stored (Section 4, DecodeSubtreeGeneralName) and then reported as
+"does not match" by the match functions, ConfirmNameConstraints passes a leaf
+that the excluded subtree was meant to cover. The attacker in Section 5
+thereby obtains certificates that wolfSSL clients accept for names outside
+its scope.
+
+7. Working Proof-of-Concept
+---------------------------
+Attachment: wolfssl-name-constraints-malformed-base.tar.gz (source,
+certificates, generator, transcript).
+
+Build and run (nothing outside the package directory is written; the source
+tree given as WOLFSSL_SRC is copied, never modified):
+
+    tar xzf wolfssl-name-constraints-malformed-base.tar.gz
+    cd poc
+    WOLFSSL_SRC=/path/to/wolfssl-v5.9.4-stable ./repro.sh
+
+The script builds two configurations from a copy of the tree (./configure and
+./configure --enable-opensslextra), compiles poc.c (public API only), and
+runs every cell with wolfSSL_CertManagerVerifyBuffer() (native),
+X509_verify_cert() (compatibility layer) and the stock examples/server +
+examples/client over TLS on 127.0.0.1.
+
+Expected output (captured run against 5.9.4, full output in transcript.txt in
+the attachment; native-a = default build, native-b = --enable-opensslextra,
+compat-b = X509_verify_cert on that build, tls-a / tls-b = the stock
+examples/server and examples/client on the two builds):
+
+  cell  native-a       native-b       compat-b                        tls-a                          tls-b
+  E1    reject rc=-198 reject rc=-198 reject rc=0 internal_err=-198    handshake-rejected(error -198) handshake-rejected(error -198)
+  E2    accept rc=1    accept rc=1    accept rc=1                     handshake-completed            handshake-completed
+  E3    accept rc=1    accept rc=1    accept rc=1                     handshake-completed            handshake-completed
+  E4    accept rc=1    accept rc=1    accept rc=1                     handshake-completed            handshake-completed
+  E5    reject rc=-198 reject rc=-198 reject rc=0 internal_err=-198    (API only)
+  P1    reject rc=-198 reject rc=-198 reject rc=0 internal_err=-198    (API only)
+  X1    accept rc=1    accept rc=1    accept rc=1                     (API only)
+  X2    accept rc=1    accept rc=1    accept rc=1                     (API only)
+  X3    accept rc=1    accept rc=1    accept rc=1                     (API only)
+  X3b   accept rc=1    accept rc=1    accept rc=1                     (API only)
+  X0    reject rc=-198 reject rc=-198 reject rc=0 internal_err=-198    (API only)
+  X0d   reject rc=-198 reject rc=-198 reject rc=0 internal_err=-198    (API only)
+  C0    accept rc=1    accept rc=1    accept rc=1                     handshake-completed            handshake-completed
+
+  rc is the raw return value of the native call (-198 = ASN_NAME_INVALID_E,
+  "Name Constraint error"); on the compatibility layer X509_verify_cert()
+  returns 0 and X509_STORE_CTX_get_error() gives the same -198.
+
+  E1    well-formed 8-octet iPAddress base (10.66.99.0/24), excluded
+  E2    excluded iPAddress base of 5 octets        leaf iPAddress 10.66.99.1  accepted (must be rejected)
+  E3    excluded iPAddress base of 16 octets       leaf iPAddress 10.66.99.1  accepted
+  E4    excluded iPAddress base of 4 octets (bare address, no mask)          accepted
+  E5    the 8-octet and the 5-octet base together: the well-formed one is still enforced
+  P1    permitted iPAddress base of 5 octets: the name it was meant to permit is rejected
+  X1    excluded URI base "example.com:443"        leaf URI https://example.com/  accepted
+  X2    excluded dNSName base "example.com:443"    leaf dNSName example.com       accepted
+  X3    excluded rfc822 base "@example.com"        leaf rfc822Name user@example.com  accepted
+  X3b   excluded rfc822 base "example.com:443"     leaf rfc822Name user@example.com  accepted
+  X0    excluded URI base "example.com" (well formed)          rejected -198
+  X0d   excluded dNSName base "example.com" (well formed)      rejected -198
+  C0    excluded URI base for an unrelated host ("other.example"): leaf accepted
+
+  RESULT: all expectations met (defect reproduced in every column, controls behave)
+  exit status 0
+
+Minimal manual check without the script, default build:
+
+    certs/E2/root.pem = trust anchor, certs/E2/inter_1.pem = malformed intermediate,
+    certs/E2/leaf.pem  = leaf with iPAddress SAN 10.66.99.1
+
+    wolfSSL_CertManagerVerifyBuffer() / X509_verify_cert() on that chain -> accepted;
+    the same chain with certs/E1/inter_1.pem (8-octet base) -> rejected, -198.
+
+8. Related Work Check
+---------------------
+Search terms: "name constraint", "nameConstraints", "MatchIpSubnet",
+"DecodeSubtreeGeneralName", "GeneralSubtree", "excludedSubtrees",
+"iPAddress constraint", "name constraint bypass"; issue and pull-request
+lists of wolfSSL/wolfssl up to 2026-12-13; CVE list for wolfSSL.
+
+Examined:
+
+  - https://github.com/wolfSSL/wolfssl/pull/11948 (merged 2026-11-23): rejects
+    an empty dNSName base and a quoted rfc822 local-part. It adds no length or
+    syntax check for other bases and does not touch the match functions.
+    (5.9.4 predates it; master has it and is still affected.)
+  - https://github.com/wolfSSL/wolfssl/pull/10354 (CVE-2026-7532): parsing of
+    iPAddress and registeredID GeneralNames; build configuration, not base
+    validation.
+  - https://github.com/wolfSSL/wolfssl/pull/10048 (CVE-2026-5263),
+    https://github.com/wolfSSL/wolfssl/pull/10687 (CVE-2026-89133),
+    https://github.com/wolfSSL/wolfssl/pull/10837 (CVE-2026-89134): URI
+    constraints not enforced, a chain-walking state machine problem, the
+    CN-as-DNS fallback. Same family, different code.
+  - https://github.com/wolfSSL/wolfssl/pull/12041 (open): rewrite of the chain
+    building in the OpenSSL compatibility layer; its change to
+    wolfcrypt/src/asn.c adds a wrapper, CheckCertNameConstraints(), and does
+    not modify DecodeSubtreeGeneralName() or the match functions.
+
+None of these validates the base of a GeneralSubtree or changes the return 0
+in wolfssl_local_MatchIpSubnet() (asn.c:19877) or
+wolfssl_local_MatchBaseName() (asn.c:19390) into an error.
+
+9. Caller API Usage
+-------------------
+Does triggering the defect require the caller to use wolfSSL APIs outside
+their documented behavior? No. The PoC uses the documented sequence only:
+native -- wolfSSL_CertManagerLoadCABuffer() to load the trust anchor,
+wolfSSL_CertManagerVerifyBuffer() / TLS with
+wolfSSL_CTX_load_verify_locations() and wolfSSL_connect(); compatibility
+layer -- X509_STORE_load_locations(), the intermediate in the untrusted stack
+of X509_STORE_CTX, X509_verify_cert(). No verification callback alters the
+result and no option is disabled.
+
+10. Severity Self-Assessment
+----------------------------
+Reporter-proposed severity: Medium
+
+CVSS 3.1 vector string: AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N
+
+Justification: exploitation needs a CA-issued certificate that carries the
+malformed constraint, so the attacker is a sub-CA rather than an ordinary
+network peer; what is gained is acceptance of leaf certificates outside the
+names the issuer excluded.
+
+11. Disclosure Coordination
+---------------------------
+Requested embargo period: at wolfSSL's discretion; I will not publish
+before the fix is released.
+
+Downstream coordination: none.
+
+Public disclosure plans: I intend to add the reproducer to my public PoC
+repository after the fix and advisory are published.
+
+12. Suggested Fix
+-----------------
+Validate each GeneralSubtree base where it is decoded
+(DecodeSubtreeGeneralName(), or DecodeSubtree() before it): an iPAddress base
+must be 8 or 32 octets; URI, dNSName and rfc822Name bases must have the
+syntax RFC 5280 section 4.2.1.10 prescribes. A critical extension with an
+invalid base should fail the certificate (ASN_NAME_INVALID_E), as RFC 5280
+section 4.2 requires for critical extensions that cannot be processed. In
+addition, the match functions could return an error instead of 0 for a base
+they cannot compare, so that ConfirmNameConstraints() does not read it as
+"no match".
+
+--===============2427500267868149685==
+Content-Type: application/gzip
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename="wolfssl-name-constraints-malformed-base.tar.gz"
+MIME-Version: 1.0
+
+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
+
+--===============2427500267868149685==--

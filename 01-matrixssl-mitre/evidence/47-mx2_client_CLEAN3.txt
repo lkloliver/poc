@@ -1,0 +1,85 @@
+TLS configuration consistency check: OK
+client https://127.0.0.1:16620/bytes?100 new:3 resumed:0 keylen:2048 nciphers:0 version:3
+loadKeysFromFile()
+Using CA: /tmp/manual_hunt2/latest/mat/mx2/root_r.pem
+Using certificate: (null)
+Using private key: (null)
+CRLs loaded: 0
+=== 3 new connections ===
+psTraceBytes(sent, 158);
+0x59ba8b80:16 03 03 00 99 01 00 00 95 03 03 b1 27 6f 5c 75   ............'o\u
+0x59ba8b90:3b d9 b4 58 c4 72 a0 43 c3 1f 93 cd 4b 5b 45 3f   ;..X.r.C....K[E?
+0x59ba8ba0:cb 06 4f 50 f8 ff 2e 16 17 89 15 00 00 24 c0 30   ..OP.........$.0
+0x59ba8bb0:c0 28 c0 2f c0 27 c0 14 c0 13 00 9d c0 32 c0 2a   .(./.'.......2.*
+0x59ba8bc0:00 3d 00 9c c0 31 00 3c c0 29 00 35 c0 0f 00 2f   .=...1.<.).5.../
+0x59ba8bd0:c0 0e 01 00 00 48 00 00 00 0e 00 0c 00 00 09 31   .....H.........1
+0x59ba8be0:32 37 2e 30 2e 30 2e 31 00 0a 00 0c 00 0a 00 17   27.0.0.1........
+0x59ba8bf0:00 18 00 19 00 15 00 13 00 0b 00 02 01 00 00 0d   ................
+0x59ba8c00:00 18 00 16 04 01 05 01 06 01 04 03 05 03 06 03   ................
+0x59ba8c10:02 01 02 03 08 04 08 05 08 06 00 17 00 00         ..............
+Cert expects CRL.  Mid-handshake attempt being made
+NOTE: Able to authenticate CRL
+CRLs loaded: 1
+Cert passed CRL test and CRL was authenticated
+Cert didn't specify a CRL distribution point
+psTraceBytes(sent, 126);
+0x59babaa0:16 03 03 00 46 10 00 00 42 41 04 33 ce 37 71 d0   ....F...BA.3.7q.
+0x59babab0:49 f2 3b 68 9a 0d e4 92 f8 d0 7b df 55 a7 dd 78   I.;h......{.U..x
+0x59babac0:64 43 95 02 fd 61 e1 f3 fd ea 8e 3d 59 75 0d 53   dC...a.....=Yu.S
+0x59babad0:b9 c8 d2 4e 10 21 c9 cf 49 16 5c 67 73 20 1f 79   ...N.!..I.\gs .y
+0x59babae0:1d 98 b0 a9 1c 3b 45 cb f0 3b a8 14 03 03 00 01   .....;E..;......
+0x59babaf0:01 16 03 03 00 28 00 00 00 00 00 00 00 00 b9 1c   .....(..........
+0x59babb00:a1 7c 72 4c 0f d2 fd fb cb f3 06 19 f7 68 5c 7c   .|rL.........h\|
+0x59babb10:2a 4f 81 4c 57 ef 13 55 d6 c0 9f b0 9d bc         *O.LW..U......
+NpsTraceBytes(stored session_id, 32);
+0x59ba7858:63 2b 70 63 43 c8 09 98 f1 4d ac b0 d4 fd 19 10   c+pcC....M......
+0x59ba7868:6d 04 57 2c 6a 7b 66 0d 1d df 31 45 28 52 30 08                                                   
+psTraceBytes(sent, 158);
+0x59babaa0:16 03 03 00 99 01 00 00 95 03 03 58 5f 63 63 2a   ...........X_cc*
+0x59babab0:1f 32 28 95 94 f4 56 6e 51 18 62 17 a7 80 b8 97   .2(...VnQ.b.....
+0x59babac0:ca 54 07 b9 a7 e6 9a af 43 b7 d4 00 00 24 c0 30   .T......C....$.0
+0x59babad0:c0 28 c0 2f c0 27 c0 14 c0 13 00 9d c0 32 c0 2a   .(./.'.......2.*
+0x59babae0:00 3d 00 9c c0 31 00 3c c0 29 00 35 c0 0f 00 2f   .=...1.<.).5.../
+0x59babaf0:c0 0e 01 00 00 48 00 00 00 0e 00 0c 00 00 09 31   .....H.........1
+0x59babb00:32 37 2e 30 2e 30 2e 31 00 0a 00 0c 00 0a 00 17   27.0.0.1........
+0x59babb10:00 18 00 19 00 15 00 13 00 0b 00 02 01 00 00 0d   ................
+0x59babb20:00 18 00 16 04 01 05 01 06 01 04 03 05 03 06 03   ................
+0x59babb30:02 01 02 03 08 04 08 05 08 06 00 17 00 00         ..............
+Cert passed CRL test and CRL was authenticated
+Cert didn't specify a CRL distribution point
+psTraceBytes(sent, 126);
+0x59bac110:16 03 03 00 46 10 00 00 42 41 04 33 ce 37 71 d0   ....F...BA.3.7q.
+0x59bac120:49 f2 3b 68 9a 0d e4 92 f8 d0 7b df 55 a7 dd 78   I.;h......{.U..x
+0x59bac130:64 43 95 02 fd 61 e1 f3 fd ea 8e 3d 59 75 0d 53   dC...a.....=Yu.S
+0x59bac140:b9 c8 d2 4e 10 21 c9 cf 49 16 5c 67 73 20 1f 79   ...N.!..I.\gs .y
+0x59bac150:1d 98 b0 a9 1c 3b 45 cb f0 3b a8 14 03 03 00 01   .....;E..;......
+0x59bac160:01 16 03 03 00 28 00 00 00 00 00 00 00 00 29 77   .....(........)w
+0x59bac170:18 a4 23 5c f2 7a 8e fa fd 85 b6 78 92 b3 1d 60   ..#\.z.....x...`
+0x59bac180:07 4a 33 3f 8f cd c1 e2 6d 91 e1 0e 1e 6f         .J3?....m....o
+NpsTraceBytes(stored session_id, 32);
+0x59baebd8:ab e5 3f 9d 5a 3b 1c 85 ec 3a 62 68 94 1c f3 ce   ..?.Z;...:bh....
+0x59baebe8:32 f6 33 6d 06 b6 66 05 c4 a2 f2 bb 83 b4 8e b4                                                   
+psTraceBytes(sent, 158);
+0x59babaa0:16 03 03 00 99 01 00 00 95 03 03 8a 1a 2a 84 74   .............*.t
+0x59babab0:35 1d 1f 7f 6b 86 df 8c 21 6c ea 9d 21 59 b4 bb   5...k...!l..!Y..
+0x59babac0:01 25 75 da 79 fd 6e 78 0f b2 42 00 00 24 c0 30   .%u.y.nx..B..$.0
+0x59babad0:c0 28 c0 2f c0 27 c0 14 c0 13 00 9d c0 32 c0 2a   .(./.'.......2.*
+0x59babae0:00 3d 00 9c c0 31 00 3c c0 29 00 35 c0 0f 00 2f   .=...1.<.).5.../
+0x59babaf0:c0 0e 01 00 00 48 00 00 00 0e 00 0c 00 00 09 31   .....H.........1
+0x59babb00:32 37 2e 30 2e 30 2e 31 00 0a 00 0c 00 0a 00 17   27.0.0.1........
+0x59babb10:00 18 00 19 00 15 00 13 00 0b 00 02 01 00 00 0d   ................
+0x59babb20:00 18 00 16 04 01 05 01 06 01 04 03 05 03 06 03   ................
+0x59babb30:02 01 02 03 08 04 08 05 08 06 00 17 00 00         ..............
+Cert passed CRL test and CRL was authenticated
+Cert didn't specify a CRL distribution point
+psTraceBytes(sent, 126);
+0x59baf060:16 03 03 00 46 10 00 00 42 41 04 33 ce 37 71 d0   ....F...BA.3.7q.
+0x59baf070:49 f2 3b 68 9a 0d e4 92 f8 d0 7b df 55 a7 dd 78   I.;h......{.U..x
+0x59baf080:64 43 95 02 fd 61 e1 f3 fd ea 8e 3d 59 75 0d 53   dC...a.....=Yu.S
+0x59baf090:b9 c8 d2 4e 10 21 c9 cf 49 16 5c 67 73 20 1f 79   ...N.!..I.\gs .y
+0x59baf0a0:1d 98 b0 a9 1c 3b 45 cb f0 3b a8 14 03 03 00 01   .....;E..;......
+0x59baf0b0:01 16 03 03 00 28 00 00 00 00 00 00 00 00 b1 b8   .....(..........
+0x59baf0c0:19 3a e8 5e 10 d2 c0 61 0b 1d 6d eb fe 31 d4 1a   .:.^...a..m..1..
+0x59baf0d0:46 3f ec d2 83 16 d6 66 8a 91 b1 85 ec 8f         F?.....f......
+Nclient: client.c:1730: main: Assertion `g_bytes_requested * g_new == stats.rbytes' failed.
+timeout: the monitored command dumped core

@@ -1,0 +1,9 @@
+==== T5/F-18 预认证记账洪泛 2026-10-25 03:18:09 靶=134789 SPDP=8410
+基线 RSS=110696 kB
+基线 110696 kB
+批次1(累计2500 唯一GUID+IdentityToken): 128108 kB (Δ17412 kB ≈ 7132 B/条); auth日志行=0; 存活
+批次2(累计5000 唯一GUID+IdentityToken): 149636 kB (Δ38940 kB ≈ 7975 B/条); auth日志行=0; 存活
+批次3(累计7500 唯一GUID+IdentityToken): 171004 kB (Δ60308 kB ≈ 8234 B/条); auth日志行=0; 存活
+批次4(累计10000 唯一GUID+IdentityToken): 190216 kB (Δ79520 kB ≈ 8143 B/条); auth日志行=0; 存活
+结束 RSS=190216 kB
+终态: 存活, ASAN=0

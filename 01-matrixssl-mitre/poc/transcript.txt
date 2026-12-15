@@ -1,0 +1,75 @@
+# MatrixSSL signatureValue-copy PoC
+# date:         2026-12-14 20:07:49 UTC
+# MATRIXSSL_SRC: /tmp/matrixssl-4.7.0-open
+# using the existing build in that tree
+# certValidate: /tmp/matrixssl-4.7.0-open/matrixssl/test/certValidate
+# version:      "4.7.0-OPEN"
+
+== 1. MatrixSSL's own tool: certValidate -c ca.pem -s www.rel.example <chain>
+chain                  certValidate
+leaf_ok                PASS
+forged_single          PASS
+forged_chain           PASS
+ctrl_single_realsig    FAIL (authStatus FAIL Distinguished Name Match)
+ctrl_chain_realsig     FAIL (authStatus FAIL Distinguished Name Match)
+ctrl_chain_trunc       FAIL (authStatus FAIL Distinguished Name Match)
+ctrl_chain_dnmatch     FAIL (authStatus FAIL Signature Validation)
+
+== 2. Library API: matrixValidateCerts() with the same inputs (poc.c)
+leaf_ok                matrixValidateCerts rc=0
+forged_single          matrixValidateCerts rc=0
+forged_chain           matrixValidateCerts rc=0
+ctrl_single_realsig    matrixValidateCerts rc=1
+ctrl_chain_realsig     matrixValidateCerts rc=1
+ctrl_chain_trunc       matrixValidateCerts rc=1
+ctrl_chain_dnmatch     matrixValidateCerts rc=1
+
+-- full output for forged_chain (the forged top certificate [1]):
+   trusted:
+     [0]     subject="MX PoC Root" issuer="MX PoC Root" signatureValue(256 bytes) = a8 54 af b8 42 96 eb 4c 4f b1 07 55 da ce d8 1d...
+   chain:
+     [0]     subject="www.rel.example" issuer="Forged Sub" signatureValue(256 bytes) = 17 3d 39 0f a2 26 c7 f7 30 e0 52 50 5c d1 8c e3...
+             signatureValue identical to trusted[0]: no; issuer == trusted[0] subject: no
+     [1]     subject="Forged Sub" issuer="Unrelated Issuer" signatureValue(256 bytes) = a8 54 af b8 42 96 eb 4c 4f b1 07 55 da ce d8 1d...
+             signatureValue identical to trusted[0]: YES; issuer == trusted[0] subject: no
+   matrixValidateCerts() -> 0  (chain ACCEPTED)
+     chain[0] authStatus=1 (1 = PASS)
+     chain[1] authStatus=1 (1 = PASS)
+
+== 3. TLS: OpenSSL s_server presents the chain; MatrixSSL's own apps/ssl/client validates it (-C ca.pem)
+   server: /tmp/openssl-4.0.4/bin/openssl (OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026))
+-- client -V 3 (TLS 1.2)
+   leaf_ok                ACCEPTED
+   forged_single          ACCEPTED
+   forged_chain           ACCEPTED
+   ctrl_single_realsig    REJECTED (ERROR: No matching CA found. Terminating connection)
+   ctrl_chain_realsig     REJECTED (ERROR: No matching CA found. Terminating connection)
+   ctrl_chain_trunc       REJECTED (ERROR: No matching CA found. Terminating connection)
+   ctrl_chain_dnmatch     REJECTED (ERROR: Problem in certificate validation. Exiting.)
+-- client -V 4 (TLS 1.3)
+   leaf_ok                ACCEPTED
+   forged_single          ACCEPTED
+   forged_chain           ACCEPTED
+   ctrl_single_realsig    REJECTED (ERROR: No matching CA found. Terminating connection)
+   ctrl_chain_realsig     REJECTED (ERROR: No matching CA found. Terminating connection)
+   ctrl_chain_trunc       REJECTED (ERROR: No matching CA found. Terminating connection)
+   ctrl_chain_dnmatch     REJECTED (ERROR: Problem in certificate validation. Exiting.)
+
+== 4. Annex: IPv6 iPAddress SAN matched against the IPv4 expectedName 127.0.0.1 (certValidate -s 127.0.0.1)
+   leaf6_a    PASS
+   leaf6_ab   PASS
+   leaf6_b     authFailFlags (SUBJECT )
+   leaf4      PASS
+   leaf_dns    authFailFlags (SUBJECT )
+
+== 5. Expectations (certValidate)
+   leaf_ok                PASS                               as expected
+   forged_single          PASS                               as expected
+   forged_chain           PASS                               as expected
+   ctrl_single_realsig    FAIL                               as expected
+   ctrl_chain_realsig     FAIL                               as expected
+   ctrl_chain_trunc       FAIL                               as expected
+   ctrl_chain_dnmatch     FAIL                               as expected
+
+RESULT: reproduced
+exit=0

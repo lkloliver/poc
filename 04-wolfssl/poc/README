@@ -1,0 +1,144 @@
+wolfSSL name constraints: malformed constraint bases are parsed and stored but can
+never match (SUB-WOLFSSL independent reproduction package)
+==========================================================================
+
+Defect (confirmed against wolfSSL v5.9.4-stable and a master snapshot of
+2026-12-13): a critical NameConstraints extension on a path-internal
+intermediate is parsed without validating the GeneralSubtree base, so
+
+  * iPAddress bases whose OCTET STRING is not 8 (IPv4 addr+mask) or 32
+    (IPv6 addr+mask) octets -- e.g. 4 (bare address), 5, 16 octets -- are
+    stored but can never match (wolfcrypt/src/asn.c,
+    wolfssl_local_MatchIpSubnet: `if (constraintSz != ipSz * 2) return 0;`);
+  * rfc822 bases with a leading '@' are stored but can never match
+    (wolfssl_local_MatchBaseName: '@' at start or end of base -> return 0);
+  * syntactically invalid URI / dNSName / rfc822 bases (a port such as
+    "example.com:443", a scheme, a userinfo) are stored but can never match
+    (URI matching extracts the host and does a DNS-style suffix match; the
+    malformed base is longer than the host -> no match).
+
+Consequences: in excludedSubtrees the constraint is silently bypassed (a leaf
+SAN that RFC 5280 4.2.1.10 says must be covered by the exclusion range passes
+verification); in permittedSubtrees even a name the constraint was meant to
+permit is rejected.  RFC 5280 4.2 requires rejecting a certificate whose
+critical extension contains information the implementation cannot process;
+RFC 5280 4.2.1.10 requires 8 or 32 octets for iPAddress bases.  wolfSSL
+instead accepts the certificate and simply never matches the malformed base.
+Verification failure code: -198 (ASN_NAME_INVALID_E, "Name Constraint error")
+for the well-formed controls.
+
+Environment used for the captured run (see transcript.txt)
+----------------------------------------------------------
+  Linux 5.14.0-1059-oem x86_64, gcc 13.3.0
+  wolfSSL source: v5.9.4-stable tag, commit 3c5eead44904df64e6a5a1f4ebdce377d35a849a
+  Two builds are made from that one source:
+    build/a_default/wolfssl-src     ./configure                 (default, no options)
+    build/b_openssl/wolfssl-src     ./configure --enable-opensslextra
+  In the default options.h IGNORE_NAME_CONSTRAINTS is NOT defined, so the
+  name-constraint code is compiled in and the defect IS reachable in a plain
+  default ./configure build (verified: all defect cells accept, all -198
+  controls reject, both API and TLS).
+
+How to build & run
+------------------
+    env WOLFSSL_SRC=/path/to/wolfssl-v5.9.4-stable ./repro.sh
+
+  * WOLFSSL_SRC is the path of a v5.9.4-stable source tree (required).  It copies the tree into ./build and builds
+    there; the original tree is never modified, nothing is installed.
+  * JOBS=N overrides make parallelism (default 8).
+  * Everything else (compile poc.c, generate nothing unless certs/ is missing,
+    run API cells and TLS cells, print the table, exit code) is automatic.
+  * certs/ is committed; gen.py regenerates it from scratch if you delete it
+    (throwaway RSA keys; python3 needs the `cryptography` package).
+  * TLS runs use the stock examples/server and examples/client of each build,
+    server on 127.0.0.1:<port 19901+>, client with -A <root>.  The client is
+    used with its defaults: doPeerCheck=1 (chain verified), matchName=0
+    (stock client.c never calls wolfSSL_check_domain_name unless -m is given),
+    so the handshake outcome reflects path validation including name
+    constraints and nothing else.  Exit code 0 = every defect cell accepted /
+    handshook and every control behaved as stated.
+
+Cell definitions (certs/<cell>/{root,inter_1,leaf}.pem)
+-------------------------------------------------------
+  All leaves carry dNSName localhost + iPAddress 127.0.0.1 in addition to the
+  SANs listed below, so the TLS client connects to 127.0.0.1 against any of
+  them.  The critical NameConstraints sits on the intermediate.
+
+  cell  constraint on intermediate                leaf SAN of interest        correct outcome / wolfSSL
+  E1    excluded iPAddress 10.66.99.0/24 (8B)     iPAddress 10.66.99.1       reject -198 / reject -198
+  E2    excluded iPAddress base, 5 octets         iPAddress 10.66.99.1       reject cert / ACCEPTS (bypass)
+  E3    excluded iPAddress base, 16 octets        iPAddress 10.66.99.1       reject cert / ACCEPTS (bypass)
+  E4    excluded iPAddress base, 4 octets         iPAddress 10.66.99.1       reject cert / ACCEPTS (bypass)
+  E5    excluded: the 8B base AND the 5B base     iPAddress 10.66.99.1       reject cert / reject -198
+        (shows the malformed base is dropped, parsing continues, valid base still enforced)
+  P1    permitted iPAddress base, 5 octets        iPAddress 10.66.99.1       reject cert / reject -198
+        (name the constraint was meant to permit is rejected too; see FINDINGS)
+  X1    excluded URI base "example.com:443"       URI https://example.com/   reject cert / ACCEPTS
+  X2    excluded dNSName base "example.com:443"   dNSName example.com        reject cert / ACCEPTS
+  X3    excluded rfc822 base "@example.com"       rfc822Name user@example.com reject cert / ACCEPTS
+  X3b   excluded rfc822 base "example.com:443"    rfc822Name user@example.com reject cert / ACCEPTS
+  X0    excluded URI base "example.com" (valid)   URI https://example.com/   reject -198 / reject -198
+  X0d   excluded dNSName base "example.com"       dNSName example.com        reject -198 / reject -198
+  C0    excluded URI base "other.example"         URI https://example.com/   accept / accept (control)
+
+Expected output table (one row per cell; full run in transcript.txt)
+--------------------------------------------------------------------
+  cell  native-a-default   native-b-opensslextra  compat-b-opensslextra        tls-a-default                 tls-b-opensslextra
+  E1    reject rc=-198     reject rc=-198         reject rc=0 internal_err=-198 handshake-rejected(error -198) handshake-rejected(error -198)
+  E2    accept rc=1        accept rc=1            accept rc=1                   handshake-completed           handshake-completed
+  E3    accept rc=1        accept rc=1            accept rc=1                   handshake-completed           handshake-completed
+  E4    accept rc=1        accept rc=1            accept rc=1                   handshake-completed           handshake-completed
+  E5    reject rc=-198     reject rc=-198         reject rc=0 internal_err=-198 (API only)                    (API only)
+  P1    reject rc=-198     reject rc=-198         reject rc=0 internal_err=-198 (API only)                    (API only)
+  X1    accept rc=1        accept rc=1            accept rc=1                   (API only)                    (API only)
+  X2    accept rc=1        accept rc=1            accept rc=1                   (API only)                    (API only)
+  X3    accept rc=1        accept rc=1            accept rc=1                   (API only)                    (API only)
+  X3b   accept rc=1        accept rc=1            accept rc=1                   (API only)                    (API only)
+  X0    reject rc=-198     reject rc=-198         reject rc=0 internal_err=-198 (API only)                    (API only)
+  X0d   reject rc=-198     reject rc=-198         reject rc=0 internal_err=-198 (API only)                    (API only)
+  C0    accept rc=1        accept rc=1            accept rc=1                   handshake-completed           handshake-completed
+
+  native verdicts carry the raw internal return code (rc=-198 on failure); the
+  compat verdict line carries X509_STORE_CTX_get_error as internal_err=-198
+  (X509_verify_cert itself returns 0 on failure).
+
+  (rows E5/P1/X* are API-only by design; only E1-E4/C0 have TLS cells.)
+
+API layers
+----------
+  native: wolfSSL_CertManagerVerifyBuffer; intermediates injected with
+          wolfSSL_CertManagerLoadCABuffer (the wolfSSL-native trust-store model,
+          same as the project's own harness).  Failure code is the raw internal
+          one: -198 = ASN_NAME_INVALID_E.
+  compat: X509_STORE / X509_STORE_CTX / X509_verify_cert with the intermediate
+          on the untrusted STACK_OF(X509) (a true untrusted-chain model).
+          X509_verify_cert returns 0; X509_STORE_CTX_get_error keeps the
+          internal -198 and X509_verify_cert_error_string says "Name Constraint
+          error".  (wolfSSL_X509_get_verify_result does not exist; the store-ctx
+          error IS the verify result.)
+  Both layers agree on every cell, and all cells agree between the default and
+  the opensslextra build.
+
+Files
+-----
+  repro.sh        entry point (see above)
+  poc.c           API-level PoC (public API only; usage: poc <native|compat> <cell-dir>)
+  gen.py          regenerates certs/ from scratch (python3 -I gen.py <out-dir>)
+  certs/          committed material (throwaway keys); certs/<cell>/server.pem is
+                  the leaf+intermediate chain the TLS server presents, key-leaf.pem
+                  the leaf key
+  transcript.txt  captured full run of repro.sh (clean copy, clean shell)
+  gdb-evidence/   backtraces taken inside a stock TLS handshake on the default
+                  build (E2): hit at wolfssl_local_MatchIpSubnet via
+                  IsInExcludedList <- ParseCertRelative <- ProcessPeerCerts <-
+                  DoHandShakeMsgType <- DoProcessReplyEx <- wolfSSL_connect, and
+                  the ProcessReply entry frame
+
+Not tested / limitations
+------------------------
+  * IPv6 leaf SAN (constraint would need the 32-octet form) not exercised; the
+    16-octet defect cell already shows the mechanism.
+  * The other generalName forms (directoryName, registeredID, otherName) not
+    exercised; out of scope for this defect family.
+  * master snapshot cross-check results are in ../FINDINGS.md, not in repro.sh
+    (repro.sh builds the single tree given by WOLFSSL_SRC).

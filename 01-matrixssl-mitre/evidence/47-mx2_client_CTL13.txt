@@ -1,0 +1,100 @@
+TLS configuration consistency check: OK
+client https://127.0.0.1:15762/bytes?100 new:1 resumed:0 keylen:2048 nciphers:0 version:4
+loadKeysFromFile()
+Using CA: /tmp/manual_hunt2/latest/mat/mx2/root_r.pem
+Using certificate: (null)
+Using private key: (null)
+CRLs loaded: 0
+=== 1 new connections ===
+psTraceBytes(SEND, 232);
+0xa7f74b80:16 03 03 00 e3 01 00 00 df 03 03 2e a0 c6 5f b7   .............._.
+0xa7f74b90:86 c3 a0 8c 9a 5f b1 c4 36 c2 3e 1d 07 b9 c4 bf   ....._..6.>.....
+0xa7f74ba0:77 81 a7 1c d5 1c 76 db ad 9a 65 00 00 06 13 01   w.....v...e.....
+0xa7f74bb0:13 02 13 03 01 00 00 b0 00 2b 00 03 02 03 04 00   .........+......
+0xa7f74bc0:0d 00 16 00 14 04 03 05 03 06 03 08 07 08 04 08   ................
+0xa7f74bd0:05 08 06 08 09 08 0a 08 0b 00 32 00 20 00 1e 04   ..........2. ...
+0xa7f74be0:01 05 01 06 01 04 03 05 03 06 03 08 07 08 04 08   ................
+0xa7f74bf0:05 08 06 08 09 08 0a 08 0b 02 01 02 03 00 0a 00   ................
+0xa7f74c00:0a 00 08 00 17 00 18 00 1d 00 19 00 33 00 47 00   ............3.G.
+0xa7f74c10:45 00 17 00 41 04 d0 a3 c7 bc b0 15 02 74 d5 10   E...A........t..
+0xa7f74c20:38 72 64 4c be 61 66 24 52 32 cf ca 4e fb cb 5f   8rdL.af$R2..N.._
+0xa7f74c30:93 50 29 35 37 74 eb 58 e7 94 d5 07 0b 8d 82 5b   .P)57t.X.......[
+0xa7f74c40:30 ea ea 91 26 21 ba dc 70 a9 ec f0 28 47 da c5   0...&!..p...(G..
+0xa7f74c50:34 2e bf 52 b1 46 00 00 00 0e 00 0c 00 00 09 31   4..R.F.........1
+0xa7f74c60:32 37 2e 30 2e 30 2e 31                           27.0.0.1
+psTraceBytes(sent, 232);
+0xa7f74b80:16 03 03 00 e3 01 00 00 df 03 03 2e a0 c6 5f b7   .............._.
+0xa7f74b90:86 c3 a0 8c 9a 5f b1 c4 36 c2 3e 1d 07 b9 c4 bf   ....._..6.>.....
+0xa7f74ba0:77 81 a7 1c d5 1c 76 db ad 9a 65 00 00 06 13 01   w.....v...e.....
+0xa7f74bb0:13 02 13 03 01 00 00 b0 00 2b 00 03 02 03 04 00   .........+......
+0xa7f74bc0:0d 00 16 00 14 04 03 05 03 06 03 08 07 08 04 08   ................
+0xa7f74bd0:05 08 06 08 09 08 0a 08 0b 00 32 00 20 00 1e 04   ..........2. ...
+0xa7f74be0:01 05 01 06 01 04 03 05 03 06 03 08 07 08 04 08   ................
+0xa7f74bf0:05 08 06 08 09 08 0a 08 0b 02 01 02 03 00 0a 00   ................
+0xa7f74c00:0a 00 08 00 17 00 18 00 1d 00 19 00 33 00 47 00   ............3.G.
+0xa7f74c10:45 00 17 00 41 04 d0 a3 c7 bc b0 15 02 74 d5 10   E...A........t..
+0xa7f74c20:38 72 64 4c be 61 66 24 52 32 cf ca 4e fb cb 5f   8rdL.af$R2..N.._
+0xa7f74c30:93 50 29 35 37 74 eb 58 e7 94 d5 07 0b 8d 82 5b   .P)57t.X.......[
+0xa7f74c40:30 ea ea 91 26 21 ba dc 70 a9 ec f0 28 47 da c5   0...&!..p...(G..
+0xa7f74c50:34 2e bf 52 b1 46 00 00 00 0e 00 0c 00 00 09 31   4..R.F.........1
+0xa7f74c60:32 37 2e 30 2e 30 2e 31                           27.0.0.1
+Cert expects CRL.  Mid-handshake attempt being made
+NOTE: Able to authenticate CRL
+CRLs loaded: 1
+Cert passed CRL test and CRL was authenticated
+Cert didn't specify a CRL distribution point
+SUCCESS: Validated cert for: www.clean.example.
+psTraceBytes(SEND, 58);
+0xa7f79a40:17 03 03 00 35 43 b4 4b 00 d9 9f af 77 34 2c 76   ....5C.K....w4,v
+0xa7f79a50:4e 64 ec 56 72 6d e1 d2 97 81 05 83 13 e8 6d e9   Nd.Vrm........m.
+0xa7f79a60:24 11 ff a8 69 4c fc 5b f9 a6 91 b8 58 bf d2 07   $...iL.[....X...
+0xa7f79a70:de 58 36 d1 1b 38 81 7b b7 c9                     .X6..8.{..
+psTraceBytes(sent, 58);
+0xa7f79a40:17 03 03 00 35 43 b4 4b 00 d9 9f af 77 34 2c 76   ....5C.K....w4,v
+0xa7f79a50:4e 64 ec 56 72 6d e1 d2 97 81 05 83 13 e8 6d e9   Nd.Vrm........m.
+0xa7f79a60:24 11 ff a8 69 4c fc 5b f9 a6 91 b8 58 bf d2 07   $...iL.[....X...
+0xa7f79a70:de 58 36 d1 1b 38 81 7b b7 c9                     .X6..8.{..
+TLS handshake complete.
+psTraceBytes(SEND, 132);
+0xa7f79a40:17 03 03 00 7f 51 2c 31 23 fe b4 7b de 61 11 f9   .....Q,1#..{.a..
+0xa7f79a50:4c 89 df 35 c2 2e 66 2d 32 11 a0 c5 94 74 79 e2   L..5..f-2....ty.
+0xa7f79a60:c4 f6 37 6d fd 0e d2 5e 0f 52 10 cb b6 68 f6 da   ..7m...^.R...h..
+0xa7f79a70:57 ec 92 0c 77 04 1e e2 35 b4 d4 f7 a6 ae 09 a5   W...w...5.......
+0xa7f79a80:02 4c b9 eb e9 9d 1f 17 8c e1 33 c0 a6 0a a7 3d   .L........3....=
+0xa7f79a90:bc 09 aa ea 09 5d ba f5 72 bd 9a c4 53 57 7b 52   .....]..r...SW{R
+0xa7f79aa0:e5 91 f2 b2 32 6b 6f 31 d7 96 26 83 88 6c b1 78   ....2ko1..&..l.x
+0xa7f79ab0:44 77 56 e1 64 e2 ae 40 9a 7c fc 56 41 50 f4 a2   DwV.d..@.|.VAP..
+0xa7f79ac0:da d5 8d b0                                       ....
+psTraceBytes(sent, 132);
+0xa7f79a40:17 03 03 00 7f 51 2c 31 23 fe b4 7b de 61 11 f9   .....Q,1#..{.a..
+0xa7f79a50:4c 89 df 35 c2 2e 66 2d 32 11 a0 c5 94 74 79 e2   L..5..f-2....ty.
+0xa7f79a60:c4 f6 37 6d fd 0e d2 5e 0f 52 10 cb b6 68 f6 da   ..7m...^.R...h..
+0xa7f79a70:57 ec 92 0c 77 04 1e e2 35 b4 d4 f7 a6 ae 09 a5   W...w...5.......
+0xa7f79a80:02 4c b9 eb e9 9d 1f 17 8c e1 33 c0 a6 0a a7 3d   .L........3....=
+0xa7f79a90:bc 09 aa ea 09 5d ba f5 72 bd 9a c4 53 57 7b 52   .....]..r...SW{R
+0xa7f79aa0:e5 91 f2 b2 32 6b 6f 31 d7 96 26 83 88 6c b1 78   ....2ko1..&..l.x
+0xa7f79ab0:44 77 56 e1 64 e2 ae 40 9a 7c fc 56 41 50 f4 a2   DwV.d..@.|.VAP..
+0xa7f79ac0:da d5 8d b0                                       ....
+TLS handshake complete.
+psTraceBytes(SEND, 132);
+0xa7f79a40:17 03 03 00 7f 18 bc a8 8b bf d4 4e b8 37 00 47   ...........N.7.G
+0xa7f79a50:3e fc f0 49 1a c9 46 b6 42 2a 07 c5 3c ae ac e4   >..I..F.B*..<...
+0xa7f79a60:72 9e 9a 81 fc 26 a5 bc 28 5e 95 65 97 81 fc 1f   r....&..(^.e....
+0xa7f79a70:d6 0e fa 36 f1 d7 e6 68 c2 b6 16 f1 a6 26 01 9c   ...6...h.....&..
+0xa7f79a80:84 6c ea 40 e5 86 db 45 b9 41 83 3a a2 1b 9a 3b   .l.@...E.A.:...;
+0xa7f79a90:33 d9 bf 8e 75 a5 f0 f5 b5 e7 d3 03 de b1 4e 65   3...u.........Ne
+0xa7f79aa0:5f 8b c4 77 a8 0c 89 dc 4b 0e 64 ce 1d bf 2f 12   _..w....K.d.../.
+0xa7f79ab0:37 e9 9d 48 8d ce 19 e3 63 31 34 36 ba 58 dd 2f   7..H....c146.X./
+0xa7f79ac0:18 2e d7 4f                                       ...O
+psTraceBytes(sent, 132);
+0xa7f79a40:17 03 03 00 7f 18 bc a8 8b bf d4 4e b8 37 00 47   ...........N.7.G
+0xa7f79a50:3e fc f0 49 1a c9 46 b6 42 2a 07 c5 3c ae ac e4   >..I..F.B*..<...
+0xa7f79a60:72 9e 9a 81 fc 26 a5 bc 28 5e 95 65 97 81 fc 1f   r....&..(^.e....
+0xa7f79a70:d6 0e fa 36 f1 d7 e6 68 c2 b6 16 f1 a6 26 01 9c   ...6...h.....&..
+0xa7f79a80:84 6c ea 40 e5 86 db 45 b9 41 83 3a a2 1b 9a 3b   .l.@...E.A.:...;
+0xa7f79a90:33 d9 bf 8e 75 a5 f0 f5 b5 e7 d3 03 de b1 4e 65   3...u.........Ne
+0xa7f79aa0:5f 8b c4 77 a8 0c 89 dc 4b 0e 64 ce 1d bf 2f 12   _..w....K.d.../.
+0xa7f79ab0:37 e9 9d 48 8d ce 19 e3 63 31 34 36 ba 58 dd 2f   7..H....c146.X./
+0xa7f79ac0:18 2e d7 4f                                       ...O
+Nclient: client.c:1730: main: Assertion `g_bytes_requested * g_new == stats.rbytes' failed.
+timeout: the monitored command dumped core

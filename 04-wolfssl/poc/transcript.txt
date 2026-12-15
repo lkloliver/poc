@@ -1,0 +1,123 @@
+=== environment ===
+date: 2026-12-13T19:05:04Z
+host: Linux 5.14.0-1059-oem x86_64
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+wolfSSL source (WOLFSSL_SRC): /tmp/wolfssl-v5.9.4-stable
+#define LIBWOLFSSL_VERSION_STRING "5.9.4"
+
+=== building a_default: ./configure  ===
+configure flags used: ./configure flags: 
+options.h: IGNORE_NAME_CONSTRAINTS defined: 0 (0 = name constraints compiled in)
+options.h: OPENSSL_EXTRA defined:          0 (1 = compat layer present)
+
+=== building b_openssl: ./configure --enable-opensslextra ===
+configure flags used: ./configure flags: --enable-opensslextra
+options.h: IGNORE_NAME_CONSTRAINTS defined: 0 (0 = name constraints compiled in)
+options.h: OPENSSL_EXTRA defined:          1 (1 = compat layer present)
+
+  cell E1 API:
+    raw a-native:   verify-cb ok=0 depth=0 err=-198 Name Constraint error
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/E1 verdict=reject rc=-198 err="Name Constraint error"
+    raw b-native:   verify-cb ok=0 depth=0 err=-198 Name Constraint error
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/E1 verdict=reject rc=-198 err="Name Constraint error"
+    raw b-compat:   compat get_error=-198 str="Name Constraint error" X509_verify_cert_error_string="Name Constraint error"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/E1 verdict=reject rc=0 internal_err=-198 err="Name Constraint error"
+  cell E2 API:
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/E2 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/E2 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/E2 verdict=accept rc=1 err="ok"
+  cell E3 API:
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/E3 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/E3 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/E3 verdict=accept rc=1 err="ok"
+  cell E4 API:
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/E4 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/E4 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/E4 verdict=accept rc=1 err="ok"
+  cell E5 API:
+    raw a-native:   verify-cb ok=0 depth=0 err=-198 Name Constraint error
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/E5 verdict=reject rc=-198 err="Name Constraint error"
+    raw b-native:   verify-cb ok=0 depth=0 err=-198 Name Constraint error
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/E5 verdict=reject rc=-198 err="Name Constraint error"
+    raw b-compat:   compat get_error=-198 str="Name Constraint error" X509_verify_cert_error_string="Name Constraint error"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/E5 verdict=reject rc=0 internal_err=-198 err="Name Constraint error"
+  cell P1 API:
+    raw a-native:   verify-cb ok=0 depth=0 err=-198 Name Constraint error
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/P1 verdict=reject rc=-198 err="Name Constraint error"
+    raw b-native:   verify-cb ok=0 depth=0 err=-198 Name Constraint error
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/P1 verdict=reject rc=-198 err="Name Constraint error"
+    raw b-compat:   compat get_error=-198 str="Name Constraint error" X509_verify_cert_error_string="Name Constraint error"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/P1 verdict=reject rc=0 internal_err=-198 err="Name Constraint error"
+  cell X1 API:
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X1 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X1 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/X1 verdict=accept rc=1 err="ok"
+  cell X2 API:
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X2 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X2 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/X2 verdict=accept rc=1 err="ok"
+  cell X3 API:
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X3 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X3 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/X3 verdict=accept rc=1 err="ok"
+  cell X3b API:
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X3b verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X3b verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/X3b verdict=accept rc=1 err="ok"
+  cell X0 API:
+    raw a-native:   verify-cb ok=0 depth=0 err=-198 Name Constraint error
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X0 verdict=reject rc=-198 err="Name Constraint error"
+    raw b-native:   verify-cb ok=0 depth=0 err=-198 Name Constraint error
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X0 verdict=reject rc=-198 err="Name Constraint error"
+    raw b-compat:   compat get_error=-198 str="Name Constraint error" X509_verify_cert_error_string="Name Constraint error"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/X0 verdict=reject rc=0 internal_err=-198 err="Name Constraint error"
+  cell X0d API:
+    raw a-native:   verify-cb ok=0 depth=0 err=-198 Name Constraint error
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X0d verdict=reject rc=-198 err="Name Constraint error"
+    raw b-native:   verify-cb ok=0 depth=0 err=-198 Name Constraint error
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/X0d verdict=reject rc=-198 err="Name Constraint error"
+    raw b-compat:   compat get_error=-198 str="Name Constraint error" X509_verify_cert_error_string="Name Constraint error"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/X0d verdict=reject rc=0 internal_err=-198 err="Name Constraint error"
+  cell C0 API:
+    raw a-native: POC native /tmp/poc-clean/wolfssl/poc/certs/C0 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-native: POC native /tmp/poc-clean/wolfssl/poc/certs/C0 verdict=accept rc=1 err="wolfCrypt generic success"
+    raw b-compat: POC compat /tmp/poc-clean/wolfssl/poc/certs/C0 verdict=accept rc=1 err="ok"
+  cell E1 TLS:
+    raw tls-a client: 
+    raw tls-b client: 
+  cell E2 TLS:
+    raw tls-a client: 
+    raw tls-b client: 
+  cell E3 TLS:
+    raw tls-a client: 
+    raw tls-b client: 
+  cell E4 TLS:
+    raw tls-a client: 
+    raw tls-b client: 
+  cell C0 TLS:
+    raw tls-a client: 
+    raw tls-b client: 
+=== summary (defect cell = 'accept'/'handshake-completed'; control cell as stated) ===
+cell  native-a       native-b       compat-b                       tls-a                          tls-b                         
+E1    reject rc=-198 reject rc=-198 reject rc=0 internal_err=-198  -                              -                             
+E2    accept rc=1    accept rc=1    accept rc=1                    -                              -                             
+E3    accept rc=1    accept rc=1    accept rc=1                    -                              -                             
+E4    accept rc=1    accept rc=1    accept rc=1                    -                              -                             
+E5    reject rc=-198 reject rc=-198 reject rc=0 internal_err=-198  -                              -                             
+P1    reject rc=-198 reject rc=-198 reject rc=0 internal_err=-198  -                              -                             
+X1    accept rc=1    accept rc=1    accept rc=1                    -                              -                             
+X2    accept rc=1    accept rc=1    accept rc=1                    -                              -                             
+X3    accept rc=1    accept rc=1    accept rc=1                    -                              -                             
+X3b   accept rc=1    accept rc=1    accept rc=1                    -                              -                             
+X0    reject rc=-198 reject rc=-198 reject rc=0 internal_err=-198  -                              -                             
+X0d   reject rc=-198 reject rc=-198 reject rc=0 internal_err=-198  -                              -                             
+C0    accept rc=1    accept rc=1    accept rc=1                    -                              -                             
+E1    -              -              -                              handshake-rejected(error -198) handshake-rejected(error -198)
+E2    -              -              -                              handshake-completed            handshake-completed           
+E3    -              -              -                              handshake-completed            handshake-completed           
+E4    -              -              -                              handshake-completed            handshake-completed           
+C0    -              -              -                              handshake-completed            handshake-completed           
+
+per-run raw verdict lines and client outputs are under /tmp/poc-clean/wolfssl/poc/build/run
+RESULT: all expectations met (defect reproduced in every column, controls behave)
+exit=0

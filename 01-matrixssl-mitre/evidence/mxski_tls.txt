@@ -1,0 +1,21 @@
+v1_rsa_noski             TLS 1.3  server sends [leaf]        -> SUCCESS: Validated cert for: www.ski.example.
+v1_rsa_noski             TLS 1.3  server sends [leaf, root]  -> SUCCESS: Validated cert for: www.ski.example.
+v1_rsa_noski             TLS 1.2  server sends [leaf, root]  -> SUCCESS: Validated cert for: www.ski.example.
+v2_rsa_ski_leaf_noaki    TLS 1.3  server sends [leaf]        -> Subject and Issuer Key Id mismatch error | ERROR: Problem in certificate validation.  Exiting.
+v2_rsa_ski_leaf_noaki    TLS 1.3  server sends [leaf, root]  -> Subject and Issuer Key Id mismatch error | ERROR: Problem in certificate validation.  Exiting.
+v2_rsa_ski_leaf_noaki    TLS 1.2  server sends [leaf, root]  -> Subject and Issuer Key Id mismatch error | ERROR: Problem in certificate validation.  Exiting.
+v3_rsa_ski_aki           TLS 1.3  server sends [leaf]        -> SUCCESS: Validated cert for: www.ski.example.
+v3_rsa_ski_aki           TLS 1.3  server sends [leaf, root]  -> SUCCESS: Validated cert for: www.ski.example.
+v3_rsa_ski_aki           TLS 1.2  server sends [leaf, root]  -> SUCCESS: Validated cert for: www.ski.example.
+v4_ec_ski_aki            TLS 1.3  server sends [leaf]        -> SUCCESS: Validated cert for: www.ski.example.
+v4_ec_ski_aki            TLS 1.3  server sends [leaf, root]  -> SUCCESS: Validated cert for: www.ski.example.
+v4_ec_ski_aki            TLS 1.2  server sends [leaf, root]  -> SUCCESS: Validated cert for: www.ski.example.
+v5_ec_ski_leaf_noaki     TLS 1.3  server sends [leaf]        -> Subject and Issuer Key Id mismatch error | ERROR: Problem in certificate validation.  Exiting.
+v5_ec_ski_leaf_noaki     TLS 1.3  server sends [leaf, root]  -> Subject and Issuer Key Id mismatch error | ERROR: Problem in certificate validation.  Exiting.
+v5_ec_ski_leaf_noaki     TLS 1.2  server sends [leaf, root]  -> Subject and Issuer Key Id mismatch error | ERROR: Problem in certificate validation.  Exiting.
+v6_rsa_ski_leafaki       TLS 1.3  server sends [leaf]        -> SUCCESS: Validated cert for: www.ski.example.
+v6_rsa_ski_leafaki       TLS 1.3  server sends [leaf, root]  -> Subject and Issuer Key Id mismatch error | ERROR: Problem in certificate validation.  Exiting.
+v6_rsa_ski_leafaki       TLS 1.2  server sends [leaf, root]  -> Subject and Issuer Key Id mismatch error | ERROR: Problem in certificate validation.  Exiting.
+v7_ec_ski_leafaki        TLS 1.3  server sends [leaf]        -> SUCCESS: Validated cert for: www.ski.example.
+v7_ec_ski_leafaki        TLS 1.3  server sends [leaf, root]  -> SUCCESS: Validated cert for: www.ski.example.
+v7_ec_ski_leafaki        TLS 1.2  server sends [leaf, root]  -> SUCCESS: Validated cert for: www.ski.example.

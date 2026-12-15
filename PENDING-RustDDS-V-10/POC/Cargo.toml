@@ -1,0 +1,22 @@
+[package]
+name = "rustdds-audit-poc-harness"
+version = "0.2.0"
+edition = "2021"
+# RustDDS 0.14.3 vulnerability PoC harness — round 2 (V4/V7/V8/V9/V10).
+# Depends on the identical crate version from crates.io (tag 0.14.3, commit c0769199).
+# Lab use only, localhost + domain 87. See ../README.md and ../repro.sh.
+
+[dependencies]
+rustdds = "=0.14.3"
+serde = { version = "1", features = ["derive"] }
+log = "0.4"
+env_logger = "0.11"
+speedy = "0.8"
+
+[[bin]]
+name = "victim"
+path = "src/bin/victim.rs"
+
+[[bin]]
+name = "attack"
+path = "src/bin/attack.rs"

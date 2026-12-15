@@ -1,0 +1,270 @@
+## MatrixSSL 4.7.0-open re-verification  2026-12-13 22:46
+# tree: /tmp/manual_hunt2/latest/mx47/src  (sha256 of archive da2184da0e0244cb582e000d58448fef68209c3d08fabc439f78567c3428d731, 5990084 bytes)
+# version strings in the tree:
+#         2 MATRIXSSL_VERSION
+#         1 MATRIXSSL_VERSION      "4.7.0-OPEN"
+#         1 MATRIXSSL_VERSION */
+#         1 MATRIXSSL_VERSION_CODE "OPEN"
+#         1 MATRIXSSL_VERSION_MAJOR 4
+
+## build harnesses against 4.7.0
+#   built: /tmp/manual_hunt2/latest/h_orch/crl_probe_orch_47
+#   built: /tmp/manual_hunt2/latest/h_orch/mx2_crl_orch_47
+#   built: /tmp/manual_hunt2/latest/h_orch/mx2_seq_47
+#   built: /tmp/manual_hunt2/latest/h_orch/mx_empty_client_47
+#   built: /tmp/manual_hunt2/latest/h_orch/mx_ski_probe_47
+#   built: /tmp/manual_hunt2/latest/scripts/mx2_orch_tls_47.py
+#   built: /tmp/manual_hunt2/latest/scripts/mx_ipsan_client_47.py
+#   built: /tmp/manual_hunt2/latest/scripts/mx_sigcopy_client_47.py
+#   built: /tmp/manual_hunt2/latest/scripts/mxalg_orch_tls_47.py
+#   built: /tmp/manual_hunt2/latest/scripts/mxski2_orch_tls_47.py
+#   built: /tmp/manual_hunt2/latest/scripts/mxski_orch_tls_47.py
+
+## 1. MX-DEEP1 新发现 A（签名字节拷贝绕过验签）—— API 层
+MatrixSSL 4.6.0-open rebuilt from scratch (orchestrator's own tree), official tool certValidate; own material.
+input                               |MatrixSSL 4.6.0-open          |OpenSSL 4.0.4                     |LibreSSL 4.4.1        |GnuTLS 3.8.14         |Go 1.27.5             
+
+## 1b. 同一条在握手层（4.7.0 的官方示例客户端）
+# MX-DEEP1 H-A, official example client from the orchestrator's own 4.6.0-open tree, 2026-12-13 22:46:47
+
+== client -V 3 (TLS 1.2), anchor = R only ==
+honest leaf signed by the CA                 -> SERVER-START-FAIL
+FORGED chain [l2, forged sub]                -> SERVER-START-FAIL
+FORGED single cert                           -> SERVER-START-FAIL
+control: forged sub, attacker's real sig     -> SERVER-START-FAIL
+control: copied sig truncated                -> SERVER-START-FAIL
+
+== client -V 4 (TLS 1.3), anchor = R only ==
+honest leaf signed by the CA                 -> SERVER-START-FAIL
+FORGED chain [l2, forged sub]                -> SERVER-START-FAIL
+FORGED single cert                           -> SERVER-START-FAIL
+control: forged sub, attacker's real sig     -> SERVER-START-FAIL
+control: copied sig truncated                -> SERVER-START-FAIL
+
+## 2. MX-ORCH-1（空信任库 + 无回调）
+# MatrixSSL 4.6.0-open, own tree, client with NO user callback, 2026-12-13 22:46:48
+
+== EMPTY trust store, TLS 1.2 ==
+honest leaf signed by the CA                   -> SERVER-START-FAIL
+FORGED single cert                             -> SERVER-START-FAIL
+chain [l2, top signed by ATTACKER key]         -> SERVER-START-FAIL
+chain [l2, top with truncated copied sig]      -> SERVER-START-FAIL
+
+== EMPTY trust store, TLS 1.3 ==
+honest leaf signed by the CA                   -> SERVER-START-FAIL
+FORGED single cert                             -> SERVER-START-FAIL
+chain [l2, top signed by ATTACKER key]         -> SERVER-START-FAIL
+chain [l2, top with truncated copied sig]      -> SERVER-START-FAIL
+
+== anchor R loaded (same binary), TLS 1.2 ==
+honest leaf signed by the CA                   -> SERVER-START-FAIL
+FORGED single cert                             -> SERVER-START-FAIL
+chain [l2, top signed by ATTACKER key]         -> SERVER-START-FAIL
+chain [l2, top with truncated copied sig]      -> SERVER-START-FAIL
+
+== anchor R loaded (same binary), TLS 1.3 ==
+honest leaf signed by the CA                   -> SERVER-START-FAIL
+FORGED single cert                             -> SERVER-START-FAIL
+chain [l2, top signed by ATTACKER key]         -> SERVER-START-FAIL
+chain [l2, top with truncated copied sig]      -> SERVER-START-FAIL
+
+## 3. MX-DEEP1 新发现 B（IPv6 SAN 按 IPv4 匹配）—— API 层
+leaf6_a    PASS
+leaf6_b            authFailFlags  (SUBJECT )
+leaf6_ab   PASS
+leaf4      PASS
+leaf_dns           authFailFlags  (SUBJECT )
+## 3b. 握手层
+# MX-DEEP1 H-B, official example client (own tree), expectedName = default 127.0.0.1, anchor = R, 2026-12-13 22:46:49
+
+== client -V 3 (TLS 1.2) ==
+IPv6-only SAN 7f00:1::1234                
+    MatrixSSL: SUCCESS: Validated cert for: www.rel.example. ; TLS handshake complete.
+    OpenSSL s_client -verify_ip: Protocol: TLSv1.2 | Verify return code: 64 (IP address mismatch) | verify error:num=64:IP address mismatch
+SAN [IPv6 2001:db8::1, IPv6 7f00:1::1234] 
+    MatrixSSL: SUCCESS: Validated cert for: www.rel.example. ; TLS handshake complete.
+    OpenSSL s_client -verify_ip: Protocol: TLSv1.2 | Verify return code: 64 (IP address mismatch) | verify error:num=64:IP address mismatch
+control: IPv6-only SAN 2001:db8::1        
+    MatrixSSL: ERROR: 127.0.0.1 not found in cert subject names
+    OpenSSL s_client -verify_ip: Protocol: TLSv1.2 | Verify return code: 64 (IP address mismatch) | verify error:num=64:IP address mismatch
+control: DNS-only SAN www.rel.example     
+    MatrixSSL: ERROR: 127.0.0.1 not found in cert subject names
+    OpenSSL s_client -verify_ip: Protocol: TLSv1.2 | Verify return code: 64 (IP address mismatch) | verify error:num=64:IP address mismatch
+control: IPv4 SAN 127.0.0.1               
+    MatrixSSL: SUCCESS: Validated cert for: www.rel.example. ; TLS handshake complete.
+    OpenSSL s_client -verify_ip: Protocol: TLSv1.2 | Verify return code: 0 (ok)
+
+== client -V 4 (TLS 1.3) ==
+IPv6-only SAN 7f00:1::1234                
+    MatrixSSL: SUCCESS: Validated cert for: www.rel.example. ; TLS handshake complete.
+    OpenSSL s_client -verify_ip: Protocol: TLSv1.3 | Verify return code: 64 (IP address mismatch) | verify error:num=64:IP address mismatch
+SAN [IPv6 2001:db8::1, IPv6 7f00:1::1234] 
+    MatrixSSL: SUCCESS: Validated cert for: www.rel.example. ; TLS handshake complete.
+    OpenSSL s_client -verify_ip: Protocol: TLSv1.3 | Verify return code: 64 (IP address mismatch) | verify error:num=64:IP address mismatch
+control: IPv6-only SAN 2001:db8::1        
+    MatrixSSL: ERROR: 127.0.0.1 not found in cert subject names
+    OpenSSL s_client -verify_ip: Protocol: TLSv1.3 | Verify return code: 64 (IP address mismatch) | verify error:num=64:IP address mismatch
+control: DNS-only SAN www.rel.example     
+    MatrixSSL: ERROR: 127.0.0.1 not found in cert subject names
+    OpenSSL s_client -verify_ip: Protocol: TLSv1.3 | Verify return code: 64 (IP address mismatch) | verify error:num=64:IP address mismatch
+control: IPv4 SAN 127.0.0.1               
+    MatrixSSL: SUCCESS: Validated cert for: www.rel.example. ; TLS handshake complete.
+    OpenSSL s_client -verify_ip: Protocol: TLSv1.3 | Verify return code: 0 (ok)
+
+## 4. MX-DEEP1 C1（psCRL_RemoveAll 在空缓存上）
+exit=139 (139 = SIGSEGV)  mode=0: calling psCRL_RemoveAll with empty g_CRL 
+
+## 5. MX-DEEP2 ①（全局 CRL 缓存毒化）—— API 层
+--- poison
+before: crl_att authenticated=0
+attacker-chain         validate rc=-36 (fail)
+    [0] authStatus=PASS revokedStatus=PASSED_AUTH(7)
+    [1] authStatus=FAIL_SIG(-34) revokedStatus=NOT_EXPECTED(6)
+mid:    crl_att authenticated=1 (sticky state after failed conn)
+honest-after-poison    validate rc=-35 (fail)
+    [0] authStatus=FAIL_REVOKED(-35) revokedStatus=REVOKED_AUTH(9)
+    [1] authStatus=PS_FALSE(0) revokedStatus=?
+after:  crl_att authenticated=1
+--- neces_crlsign
+poison-nocRLSign       validate rc=-36 (fail)
+    [0] authStatus=PASS revokedStatus=PASSED_NOTAUTH(8)
+    [1] authStatus=FAIL_SIG(-34) revokedStatus=NOT_EXPECTED(6)
+mid:    crl_att authenticated=0
+honest-after           validate rc=0 (PS_SUCCESS)
+    [0] authStatus=PASS revokedStatus=REVOKED_NOTAUTH(10)
+    [1] authStatus=PASS revokedStatus=NOT_EXPECTED(6)
+--- neces_dn
+poison-DNother         validate rc=-36 (fail)
+    [0] authStatus=PASS revokedStatus=NOT_EXPECTED(6)
+    [1] authStatus=FAIL_SIG(-34) revokedStatus=NOT_EXPECTED(6)
+mid:    crl_att authenticated=0
+honest-after           validate rc=0 (PS_SUCCESS)
+    [0] authStatus=PASS revokedStatus=REVOKED_NOTAUTH(10)
+    [1] authStatus=PASS revokedStatus=NOT_EXPECTED(6)
+--- neces_single
+poison-single          validate rc=-36 (fail)
+    [0] authStatus=FAIL_DN(-33) revokedStatus=?
+mid:    crl_att authenticated=0
+honest-after           validate rc=0 (PS_SUCCESS)
+    [0] authStatus=PASS revokedStatus=REVOKED_NOTAUTH(10)
+    [1] authStatus=PASS revokedStatus=NOT_EXPECTED(6)
+after psCRL_Update:                 authenticated=0
+authenticate with trusted CA:       rc=-33 (FAIL_DN) authenticated=0
+authenticate with peer chain[0]:    rc=-37 (FAIL_EXT) authenticated=0
+authenticate with peer chain[1]:    rc=0 (PASS?) authenticated=1
+determineRevokedStatus(att chain):  rc=7 crl authenticated=1
+  attacker chain             validate rc=-36
+      [0] auth=PASS revoked=PASSED_AUTH
+      [1] auth=FAIL_SIG revoked=NOT_EXPECTED
+  crl authenticated=1
+  honest chain (same process) validate rc=-35
+      [0] auth=FAIL_REVOKED revoked=REVOKED_AUTH
+      [1] auth=PASS? revoked=?
+  crl authenticated=1
+## 5b. 握手层
+## MX-DEEP2 TLS-level replay, orchestrator material /tmp/manual_hunt2/latest/mat/mx2, official sample client /tmp/manual_hunt2/latest/mx47/src/apps/ssl/client
+http server on 127.0.0.1:80 pid 2249051 alive=True
+=== CTL12: TLS 1.2, 1 connection(s) in one client process, connection #1 -> honest server
+    client exit=-6 (full output: /tmp/manual_hunt2/latest/log/47-mx2_client_CTL12.txt)
+    | CRLs loaded: 0
+    | Cert expects CRL.  Mid-handshake attempt being made
+    | NOTE: Able to authenticate CRL
+    | CRLs loaded: 1
+    | Cert passed CRL test and CRL was authenticated
+    | Cert didn't specify a CRL distribution point
+    | SUCCESS: Validated cert for: www.clean.example.
+    [switch] listening 16458
+    [switch] conn #1 -> 16460
+=== DOS12: TLS 1.2, 3 connection(s) in one client process, connection #1 -> attacker
+    client exit=-6 (full output: /tmp/manual_hunt2/latest/log/47-mx2_client_DOS12.txt)
+    | CRLs loaded: 0
+    | ERROR: Problem in certificate validation.  Exiting.
+    | Cert expects CRL.  Mid-handshake attempt being made
+    | NOTE: Able to authenticate CRL
+    | CRLs loaded: 1
+    | Cert passed CRL test and CRL was authenticated
+    | Cert didn't specify a CRL distribution point
+    | Cert was revoked by an authenticated CRL
+    | Cert was revoked by an authenticated CRL
+    [switch] listening 17028
+    [switch] conn #1 -> 17029
+    [switch] conn #2 -> 17030
+    [switch] conn #3 -> 17030
+=== CTL13: TLS 1.3, 1 connection(s) in one client process, connection #1 -> honest server
+    client exit=-6 (full output: /tmp/manual_hunt2/latest/log/47-mx2_client_CTL13.txt)
+    | CRLs loaded: 0
+    | Cert expects CRL.  Mid-handshake attempt being made
+    | NOTE: Able to authenticate CRL
+    | CRLs loaded: 1
+    | Cert passed CRL test and CRL was authenticated
+    | Cert didn't specify a CRL distribution point
+    | SUCCESS: Validated cert for: www.clean.example.
+    | TLS handshake complete.
+    | TLS handshake complete.
+    [switch] listening 15762
+    [switch] conn #1 -> 15764
+=== DOS13: TLS 1.3, 3 connection(s) in one client process, connection #1 -> attacker
+    client exit=-6 (full output: /tmp/manual_hunt2/latest/log/47-mx2_client_DOS13.txt)
+    | CRLs loaded: 0
+    | ERROR: Problem in certificate validation.  Exiting.
+    | Cert expects CRL.  Mid-handshake attempt being made
+    | NOTE: Able to authenticate CRL
+    | CRLs loaded: 1
+    | Cert passed CRL test and CRL was authenticated
+    | Cert didn't specify a CRL distribution point
+    | Cert was revoked by an authenticated CRL
+    | Cert was revoked by an authenticated CRL
+    [switch] listening 16194
+    [switch] conn #1 -> 16195
+    [switch] conn #2 -> 16196
+    [switch] conn #3 -> 16196
+=== CLEAN3: TLS 1.2, 3 connection(s) in one client process, connection #1 -> honest server
+    client exit=-6 (full output: /tmp/manual_hunt2/latest/log/47-mx2_client_CLEAN3.txt)
+    | CRLs loaded: 0
+    | Cert expects CRL.  Mid-handshake attempt being made
+    | NOTE: Able to authenticate CRL
+    | CRLs loaded: 1
+    | Cert passed CRL test and CRL was authenticated
+    | Cert didn't specify a CRL distribution point
+    | Cert passed CRL test and CRL was authenticated
+    | Cert didn't specify a CRL distribution point
+    | Cert passed CRL test and CRL was authenticated
+    | Cert didn't specify a CRL distribution point
+    [switch] listening 16620
+    [switch] conn #1 -> 16622
+    [switch] conn #2 -> 16622
+    [switch] conn #3 -> 16622
+
+## 6. MX-DEEP2 ②（声明 sha256WithRSA、实际 ECDSA）
+e_honest        PASS
+e_decl_rsa      PASS
+e_decl_sha1rsa  PASS
+e_decl_sha384           authStatus FAIL Signature Validation
+r_decl_ec               authStatus FAIL Signature Validation
+=== e_honest, TLS 1.2, official sample client: exit=-6 | SUCCESS: Validated cert for: www.alg.example.
+=== e_honest, TLS 1.3, official sample client: exit=-6 | SUCCESS: Validated cert for: www.alg.example.
+=== e_decl_rsa, TLS 1.2, official sample client: exit=-6 | SUCCESS: Validated cert for: www.alg.example.
+=== e_decl_rsa, TLS 1.3, official sample client: exit=-6 | SUCCESS: Validated cert for: www.alg.example.
+=== e_decl_sha1rsa, TLS 1.2, official sample client: exit=-6 | SUCCESS: Validated cert for: www.alg.example.
+=== e_decl_sha1rsa, TLS 1.3, official sample client: exit=-6 | SUCCESS: Validated cert for: www.alg.example.
+=== e_decl_sha384, TLS 1.3, official sample client: exit=-6 | ERROR: Problem in certificate validation.  Exiting.
+=== r_honest, TLS 1.3, official sample client: exit=-6 | ERROR: Problem in certificate validation.  Exiting.
+=== r_decl_ec, TLS 1.3, official sample client: exit=-6 | ERROR: Problem in certificate validation.  Exiting.
+
+## 7. RSA 验签原地改写签名字节 / 含根的 RSA 链被拒
+key type (1 RSA, 3 ECC): 1; sc SKI len=20 AKI len=0; ic SKI len=20 AKI len=0
+before: sigLen=256 bytes: 8b 43 11 f2 6c e0 1d fe
+after:  sigLen=256 bytes: 00 01 ff ff ff ff ff ff
+psX509AuthenticateCert rc=0 authStatus=-39 (1 PASS, -34 FAIL_SIG, -37 FAIL_AUTHKEY)
+after:  sigLen=71 bytes: 30 45 02 20 5b 83 11 57
+psX509AuthenticateCert rc=0 authStatus=1 (1 PASS, -34 FAIL_SIG, -37 FAIL_AUTHKEY)
+three_rsa  TLS 1.3  server sends [leaf, inter]            -> SUCCESS: Validated cert for: www.ski.example.
+three_rsa  TLS 1.3  server sends [leaf, inter, root]      -> Subject and Issuer Key Id mismatch error | ERROR: Problem in certificate validation.  Exiting.
+three_rsa  TLS 1.2  server sends [leaf, inter]            -> SUCCESS: Validated cert for: www.ski.example.
+three_rsa  TLS 1.2  server sends [leaf, inter, root]      -> Subject and Issuer Key Id mismatch error | ERROR: Problem in certificate validation.  Exiting.
+three_ec   TLS 1.3  server sends [leaf, inter]            -> SUCCESS: Validated cert for: www.ski.example.
+three_ec   TLS 1.3  server sends [leaf, inter, root]      -> SUCCESS: Validated cert for: www.ski.example.
+three_ec   TLS 1.2  server sends [leaf, inter]            -> SUCCESS: Validated cert for: www.ski.example.
+three_ec   TLS 1.2  server sends [leaf, inter, root]      -> SUCCESS: Validated cert for: www.ski.example.
+
+## done 2026-12-13 22:47

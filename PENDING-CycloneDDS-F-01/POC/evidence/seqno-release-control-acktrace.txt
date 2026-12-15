@@ -1,0 +1,511 @@
+1792772961.299180 [0]    7663630: config: Domain/General/MulticastRecvNetworkInterfaceAddresses/#text: preferred {}
+1792772961.299188 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface[@autodetermine]: false {}
+1792772961.299191 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface[@name]: lo0 {1}
+1792772961.299193 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface[@address]:  {}
+1792772961.299210 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface[@priority]: default {}
+1792772961.299214 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface[@prefer_multicast]: false {}
+1792772961.299217 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface[@presence_required]: true {}
+1792772961.299219 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface[@multicast]: false {1}
+1792772961.299228 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface[@allow_multicast]: default {}
+1792772961.299231 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/uc/#text: default {}
+1792772961.299233 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/mc/#text: default {}
+1792772961.299235 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/ssm/#text: default {}
+1792772961.299237 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/delivered/#text: default {}
+1792772961.299240 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/discarded/#text: default {}
+1792772961.299241 [0]    7663630: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/redundant_psmx/#text: default {}
+1792772961.299243 [0]    7663630: config: Domain/General/AddrsetCosts/uc/#text: 2 {}
+1792772961.299245 [0]    7663630: config: Domain/General/AddrsetCosts/mc/#text: 3 {}
+1792772961.299247 [0]    7663630: config: Domain/General/AddrsetCosts/ssm/#text: 2 {}
+1792772961.299248 [0]    7663630: config: Domain/General/AddrsetCosts/delivered/#text: -1 {}
+1792772961.299250 [0]    7663630: config: Domain/General/AddrsetCosts/discarded/#text: 1 {}
+1792772961.299252 [0]    7663630: config: Domain/General/AddrsetCosts/redundant_psmx/#text: 0 {}
+1792772961.299253 [0]    7663630: config: Domain/General/ExternalNetworkAddress/#text: auto {}
+1792772961.299255 [0]    7663630: config: Domain/General/ExternalNetworkMask/#text: 0.0.0.0 {}
+1792772961.299258 [0]    7663630: config: Domain/General/AllowMulticast/#text: false {1}
+1792772961.299260 [0]    7663630: config: Domain/General/MulticastTimeToLive/#text: 32 {}
+1792772961.299261 [0]    7663630: config: Domain/General/DontRoute/#text: false {}
+1792772961.299263 [0]    7663630: config: Domain/General/Transport/#text: udp {}
+1792772961.299265 [0]    7663630: config: Domain/General/EnableMulticastLoopback/#text: true {}
+1792772961.299267 [0]    7663630: config: Domain/General/MaxMessageSize/#text: 14720 B {}
+1792772961.299268 [0]    7663630: config: Domain/General/MaxRexmitMessageSize/#text: 1456 B {}
+1792772961.299270 [0]    7663630: config: Domain/General/FragmentSize/#text: 1344 B {}
+1792772961.299271 [0]    7663630: config: Domain/General/RedundantNetworking/#text: false {}
+1792772961.299273 [0]    7663630: config: Domain/General/EntityAutoNaming/#text: empty {}
+1792772961.299275 [0]    7663630: config: Domain/General/EntityAutoNaming[@seed]: 765729921 529959596 153357676 3469388790 3703395396 3359270243 136934529 2783621775 {}
+1792772961.299277 [0]    7663630: config: Domain/Sizing/ReceiveBufferSize/#text: 1 MiB {}
+1792772961.299279 [0]    7663630: config: Domain/Sizing/ReceiveBufferChunkSize/#text: 128 KiB {}
+1792772961.299281 [0]    7663630: config: Domain/Compatibility/StandardsConformance/#text: lax {}
+1792772961.299282 [0]    7663630: config: Domain/Compatibility/ExplicitlyPublishQosSetToDefault/#text: false {}
+1792772961.299284 [0]    7663630: config: Domain/Compatibility/ManySocketsMode/#text: single {}
+1792772961.299285 [0]    7663630: config: Domain/Compatibility/AssumeRtiHasPmdEndpoints/#text: false {}
+1792772961.299287 [0]    7663630: config: Domain/Compatibility/ProtocolVersion/#text: 2.5 {}
+1792772961.299289 [0]    7663630: config: Domain/Compatibility/AllowInvalidTryConstruct/#text: false {}
+1792772961.299290 [0]    7663630: config: Domain/Compatibility/IgnoreTypeInformation/#text:  {}
+1792772961.299292 [0]    7663630: config: Domain/Discovery/Tag/#text:  {}
+1792772961.299294 [0]    7663630: config: Domain/Discovery/ExternalDomainId/#text: 0 {}
+1792772961.299295 [0]    7663630: config: Domain/Discovery/DSGracePeriod/#text: 30 s {}
+1792772961.299297 [0]    7663630: config: Domain/Discovery/Peers[@AddLocalhost]: true {1}
+1792772961.299299 [0]    7663630: config: Domain/Discovery/ParticipantIndex/#text: -3 {}
+1792772961.299300 [0]    7663630: config: Domain/Discovery/MaxAutoParticipantIndex/#text: 99 {}
+1792772961.299302 [0]    7663630: config: Domain/Discovery/SPDPMulticastAddress/#text: 239.255.0.1 {}
+1792772961.299314 [0]    7663630: config: Domain/Discovery/SPDPInterval/#text: default {}
+1792772961.299319 [0]    7663630: config: Domain/Discovery/DefaultMulticastAddress/#text: auto {}
+1792772961.299321 [0]    7663630: config: Domain/Discovery/InitialLocatorPruneDelay/#text: 30 s {}
+1792772961.299322 [0]    7663630: config: Domain/Discovery/DiscoveredLocatorPruneDelay/#text: 1 min {}
+1792772961.299324 [0]    7663630: config: Domain/Discovery/Ports/Base/#text: 7400 {}
+1792772961.299326 [0]    7663630: config: Domain/Discovery/Ports/DomainGain/#text: 250 {}
+1792772961.299328 [0]    7663630: config: Domain/Discovery/Ports/ParticipantGain/#text: 2 {}
+1792772961.299329 [0]    7663630: config: Domain/Discovery/Ports/MulticastMetaOffset/#text: 0 {}
+1792772961.299331 [0]    7663630: config: Domain/Discovery/Ports/UnicastMetaOffset/#text: 10 {}
+1792772961.299333 [0]    7663630: config: Domain/Discovery/Ports/MulticastDataOffset/#text: 1 {}
+1792772961.299334 [0]    7663630: config: Domain/Discovery/Ports/UnicastDataOffset/#text: 11 {}
+1792772961.299336 [0]    7663630: config: Domain/Discovery/EnableTopicDiscoveryEndpoints/#text: false {}
+1792772961.299338 [0]    7663630: config: Domain/Discovery/LeaseDuration/#text: 10 s {}
+1792772961.299343 [0]    7663630: config: Domain/Tracing/Category/#text: fatal,error,warning,info,config {1}
+1792772961.299345 [0]    7663630: config: Domain/Tracing/OutputFile/#text: stderr {1}
+1792772961.299346 [0]    7663630: config: Domain/Tracing/AppendToFile/#text: false {}
+1792772961.299348 [0]    7663630: config: Domain/Tracing/PacketCaptureFile/#text:  {}
+1792772961.299350 [0]    7663630: config: Domain/Internal/DeliveryQueueMaxSamples/#text: 256 {}
+1792772961.299351 [0]    7663630: config: Domain/Internal/PrimaryReorderMaxSamples/#text: 128 {}
+1792772961.299362 [0]    7663630: config: Domain/Internal/SecondaryReorderMaxSamples/#text: 128 {}
+1792772961.299376 [0]    7663630: config: Domain/Internal/DefragUnreliableMaxSamples/#text: 4 {}
+1792772961.299378 [0]    7663630: config: Domain/Internal/DefragReliableMaxSamples/#text: 16 {}
+1792772961.299379 [0]    7663630: config: Domain/Internal/BuiltinEndpointSet/#text: writers {}
+1792772961.299382 [0]    7663630: config: Domain/Internal/MeasureHbToAckLatency/#text: false {}
+1792772961.299384 [0]    7663630: config: Domain/Internal/SynchronousDeliveryPriorityThreshold/#text: 0 {}
+1792772961.299385 [0]    7663630: config: Domain/Internal/SynchronousDeliveryLatencyBound/#text: inf {}
+1792772961.299387 [0]    7663630: config: Domain/Internal/MaxParticipants/#text: 0 {}
+1792772961.299388 [0]    7663630: config: Domain/Internal/AccelerateRexmitBlockSize/#text: 0 {}
+1792772961.299390 [0]    7663630: config: Domain/Internal/RetransmitMerging/#text: never {}
+1792772961.299392 [0]    7663630: config: Domain/Internal/RetransmitMergingPeriod/#text: 5 ms {}
+1792772961.299394 [0]    7663630: config: Domain/Internal/HeartbeatInterval/#text: 100 ms {}
+1792772961.299395 [0]    7663630: config: Domain/Internal/HeartbeatInterval[@min]: 5 ms {}
+1792772961.299397 [0]    7663630: config: Domain/Internal/HeartbeatInterval[@minsched]: 20 ms {}
+1792772961.299399 [0]    7663630: config: Domain/Internal/HeartbeatInterval[@max]: 8 s {}
+1792772961.299400 [0]    7663630: config: Domain/Internal/MaxQueuedRexmitBytes/#text: 512 KiB {}
+1792772961.299402 [0]    7663630: config: Domain/Internal/MaxQueuedRexmitMessages/#text: 200 {}
+1792772961.299404 [0]    7663630: config: Domain/Internal/WriterLingerDuration/#text: 1 s {}
+1792772961.299405 [0]    7663630: config: Domain/Internal/SocketReceiveBufferSize[@min]: default {}
+1792772961.299407 [0]    7663630: config: Domain/Internal/SocketReceiveBufferSize[@max]: default {}
+1792772961.299409 [0]    7663630: config: Domain/Internal/SocketSendBufferSize[@min]: 64 KiB {}
+1792772961.299410 [0]    7663630: config: Domain/Internal/SocketSendBufferSize[@max]: default {}
+1792772961.299412 [0]    7663630: config: Domain/Internal/NackDelay/#text: 100 ms {}
+1792772961.299414 [0]    7663630: config: Domain/Internal/AckDelay/#text: 10 ms {}
+1792772961.299415 [0]    7663630: config: Domain/Internal/AutoReschedNackDelay/#text: 3 s {}
+1792772961.299417 [0]    7663630: config: Domain/Internal/PreEmptiveAckDelay/#text: 10 ms {}
+1792772961.299419 [0]    7663630: config: Domain/Internal/SquashParticipants/#text: false {}
+1792772961.299420 [0]    7663630: config: Domain/Internal/SPDPResponseMaxDelay/#text: 0 s {}
+1792772961.299422 [0]    7663630: config: Domain/Internal/LateAckMode/#text: false {}
+1792772961.299424 [0]    7663630: config: Domain/Internal/RetryOnRejectBestEffort/#text: false {}
+1792772961.299425 [0]    7663630: config: Domain/Internal/GenerateKeyhash/#text: false {}
+1792772961.299428 [0]    7663630: config: Domain/Internal/MaxSampleSize/#text: 2147483647 B {}
+1792772961.299429 [0]    7663630: config: Domain/Internal/LivelinessMonitoring/#text: false {}
+1792772961.299431 [0]    7663630: config: Domain/Internal/LivelinessMonitoring[@StackTraces]: true {}
+1792772961.299433 [0]    7663630: config: Domain/Internal/LivelinessMonitoring[@Interval]: 1 s {}
+1792772961.299434 [0]    7663630: config: Domain/Internal/MonitorPort/#text: -1 {}
+1792772961.299436 [0]    7663630: config: Domain/Internal/PrioritizeRetransmit/#text: true {}
+1792772961.299438 [0]    7663630: config: Domain/Internal/UseMulticastIfMreqn/#text: 0 {}
+1792772961.299439 [0]    7663630: config: Domain/Internal/RediscoveryBlacklistDuration/#text: 0 s {}
+1792772961.299441 [0]    7663630: config: Domain/Internal/RediscoveryBlacklistDuration[@enforce]: false {}
+1792772961.299443 [0]    7663630: config: Domain/Internal/MultipleReceiveThreads/#text: default {}
+1792772961.299444 [0]    7663630: config: Domain/Internal/MultipleReceiveThreads[@maxretries]: 4294967295 {}
+1792772961.299446 [0]    7663630: config: Domain/Internal/Test/XmitLossiness/#text: 0 {}
+1792772961.299448 [0]    7663630: config: Domain/Internal/Watermarks/WhcLow/#text: 1 KiB {}
+1792772961.299451 [0]    7663630: config: Domain/Internal/Watermarks/WhcHigh/#text: 500 KiB {}
+1792772961.299452 [0]    7663630: config: Domain/Internal/Watermarks/WhcHighInit/#text: 30 KiB {}
+1792772961.299454 [0]    7663630: config: Domain/Internal/Watermarks/WhcAdaptive/#text: true {}
+1792772961.299456 [0]    7663630: config: Domain/Internal/BurstSize/MaxRexmit/#text: 1 MiB {}
+1792772961.299458 [0]    7663630: config: Domain/Internal/BurstSize/MaxInitTransmit/#text: 4294967295 {}
+1792772961.299459 [0]    7663630: config: Domain/Internal/BurstSize/MaxFragsRexmitSample/#text: 1 {}
+1792772961.299461 [0]    7663630: config: Domain/Internal/ExtendedPacketInfo/#text: default {}
+1792772961.299463 [0]    7663630: config: Domain/Internal/EnableExpensiveChecks/#text:  [ignored] {}
+1792772961.299464 [0]    7663630: config: Domain/SSL/Enable/#text: false {}
+1792772961.299467 [0]    7663630: config: Domain/SSL/CertificateVerification/#text: true {}
+1792772961.299469 [0]    7663630: config: Domain/SSL/VerifyClient/#text: true {}
+1792772961.299470 [0]    7663630: config: Domain/SSL/SelfSignedCertificates/#text: false {}
+1792772961.299472 [0]    7663630: config: Domain/SSL/KeystoreFile/#text: keystore {}
+1792772961.299473 [0]    7663630: config: Domain/SSL/KeyPassphrase/#text: secret {}
+1792772961.299475 [0]    7663630: config: Domain/SSL/Ciphers/#text: ALL:!ADH:!LOW:!EXP:!MD5:@STRENGTH {}
+1792772961.299477 [0]    7663630: config: Domain/SSL/EntropyFile/#text:  {}
+1792772961.299478 [0]    7663630: config: Domain/SSL/MinimumTLSVersion/#text: 1.3 {}
+1792772961.299480 [0]    7663630: config: Domain[@Id]: 0 {1}
+1792772961.300244 [0]    7663630: started at 1792772961.06299486 -- 2026-10-24 00:29:21+08:00
+1792772961.300251 [0]    7663630: Version: CycloneDDS 11.0.1 e54e991 
+1792772961.300259 [0]    7663630: udp initialized
+1792772961.301022 [0]    7663630: interfaces: lo0 udp/127.0.0.1(q1) en0 wireless udp/192.168.31.140(q9) utun5 udp/198.18.0.1(q9)
+1792772961.301040 [0]    7663630: disabling multicast on interface lo0.selected interfaces: lo0 (index 1 priority 2 mc {})
+1792772961.301041 [0]    7663630: addrset costs:
+1792772961.301050 [0]    7663630:   lo0: uc 2 mc 3 ssm 2 delivered -1 discarded 1 redundant_psmx 0
+1792772961.301067 [0]    7663630: ownip: udp/127.0.0.1
+1792772961.301068 [0]    7663630: extmask: invalid/0 (not applicable)
+1792772961.301070 [0]    7663630: SPDP MC: udp/239.255.0.1
+1792772961.301071 [0]    7663630: default MC: udp/239.255.0.1
+1792772961.301071 [0]    7663630: SSM support included
+1792772961.301425 [0]    7663630: rtps_init: trying to find a free participant index
+1792772961.301510 [0]    7663630: socket receive buffer size set to 1048576 bytes
+1792772961.301513 [0]    7663630: socket send buffer size set to 65536 bytes
+1792772961.301720 [0]    7663630: socket receive buffer size set to 1048576 bytes
+1792772961.301723 [0]    7663630: socket send buffer size set to 65536 bytes
+1792772961.301757 [0]    7663630: rtps_init: uc ports: disc 7410 data 7411
+1792772961.301758 [0]    7663630: rtps_init: domainid 0 participantid 1
+1792772961.301760 [0]    7663630: Unicast Ports: discovery 7410 data 7411
+1792772961.301769 [0]    7663630: socket receive buffer size set to 1048576 bytes
+1792772961.301771 [0]    7663630: socket send buffer size set to 65536 bytes
+1792772961.301786 [0]    7663630: interface lo0: transmit port 60497
+1792772961.301812 [0]    7663630: adding self (udp/127.0.0.1)
+1792772961.301844 [0]    7663630: add_peer_address: add udp/127.0.0.1:7410 ... :7608 (prune delay 30000000000)
+STATE initial last_seq=0 last_fragnum=4294967295 have_seen_heartbeat=0 reorder_next=1 reliable_readers=1
+INJECT kind=heartbeat seq=1 baseline=true
+1792772961.302537 [0]    7663630: HDR(1015c45:1f8c14b5:df19b3bd vendor 1.16) len 52 from udp/127.0.0.1:60497 to unknown@0
+1792772961.302538 [0]        tev: queue length 0 avg since last line 27.301787
+1792772961.302609 [0]    7663630: HEARTBEAT(#1:1..1 1015c45:1f8c14b5:df19b3bd:80000002 -> 0:0:0:0: end-of-tl-seq(rd 110f8b9:6ba2f4a5:cb9aea6d:207 #1) 110f8b9:6ba2f4a5:cb9aea6d:207@0)
+STATE after_baseline last_seq=1 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+INJECT kind=heartbeat seq=2 followup=true
+1792772961.302618 [0]    7663630: HDR(1015c45:1f8c14b5:df19b3bd vendor 1.16) len 52 from udp/127.0.0.1:60497 to unknown@0
+1792772961.302619 [0]        tev: acknack 110f8b9:6ba2f4a5:cb9aea6d:207 -> 1015c45:1f8c14b5:df19b3bd:80000002: F#1:1/1:1
+1792772961.302623 [0]        tev: send acknack(rd 110f8b9:6ba2f4a5:cb9aea6d:207 -> pwr 1015c45:1f8c14b5:df19b3bd:80000002)
+1792772961.302631 [0]        tev: xpack_addmsg 0x10528a030 0x806420fc0 0(control): niov 0 sz 0 => now niov 2 sz 68
+1792772961.302636 [0]        tev: ddsi_xpack_send 68: 0x10528a03c:20 0x806421098:48 [ udp/192.16.1.2:1000@1(dropped) ]
+1792772961.302637 [0]        tev: traffic-xmit (1) 68
+1792772961.302645 [0]    7663630: HEARTBEAT(#2:1..2 1015c45:1f8c14b5:df19b3bd:80000002 -> 0:0:0:0: 110f8b9:6ba2f4a5:cb9aea6d:207@0)
+STATE after_valid_followup last_seq=2 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+1792772961.303754 [0]         gc: gc 0x10528fa30: deleting
+STATE after_ack_window last_seq=2 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=2 reliable_readers=1
+1792772961.356894 [0]    7663630: ddsi_trigger_recv_threads: 0 many 0x105289800
+1792772961.356908 [0]       recv: done
+1792772961.356978 [0]    7663630: spdp: drop live loc udp/192.16.1.2:1000@1: now aging (tprune = 349129435966041)
+1792772961.356982 [0]         gc: gc 0x105290a30: not yet, shortsleep
+1792772961.358249 [0]         gc: gc 0x105290a30: deleting
+1792772961.358257 [0]         gc: gc 0x105290cb0: deleting
+1792772961.358259 [0]         gc: gc 0x105290f30: deleting
+1792772961.358270 [0]         gc: write_sample 110f8b9:6ba2f4a5:cb9aea6d:4c2 #3: ST3 DCPSSubscription/SubscriptionBuiltinTopicData:
+1792772961.358284 [0]         gc: gc 0x1052911b0: deleting
+1792772961.358288 [0]         gc: write_sample 110f8b9:6ba2f4a5:cb9aea6d:4c2 #4: ST3 DCPSSubscription/SubscriptionBuiltinTopicData:
+1792772961.358293 [0]         gc: gc 0x105291430: deleting
+1792772961.358319 [0]         gc: gc 0x105290a30: deleting
+1792772961.358323 [0]         gc: ddsi_lease_unregister(l 0x10528f640 guid 1015c45:1f8c14b5:df19b3bd:1c1)
+1792772961.358324 [0]         gc: ddsi_lease_free(l 0x10528f640 guid 1015c45:1f8c14b5:df19b3bd:1c1)
+1792772961.358325 [0]         gc: ddsi_lease_free(l 0x10528f5d0 guid 1015c45:1f8c14b5:df19b3bd:1c1)
+1792772961.358328 [0]         gc: gc 0x105290cb0: deleting
+1792772961.358329 [0]         gc: gc 0x105290f30: deleting
+1792772961.358329 [0]         gc: gc 0x1052911b0: deleting
+1792772961.358332 [0]         gc: gc 0x105291430: deleting
+1792772961.358334 [0]         gc: gc 0x80644c000: deleting
+1792772961.358335 [0]         gc: gc 0x80644c280: deleting
+1792772961.358337 [0]         gc: gc 0x80644c500: deleting
+1792772961.358338 [0]         gc: gc 0x80644c780: deleting
+1792772961.358339 [0]         gc: gc 0x80644ca00: deleting
+1792772961.358340 [0]         gc: gc 0x80644cc80: deleting
+1792772961.358341 [0]         gc: gc 0x80644cf00: deleting
+1792772961.358342 [0]         gc: gc 0x80644d180: deleting
+1792772961.358344 [0]         gc: gc 0x80644d400: deleting
+1792772961.358345 [0]         gc: gc 0x80644d680: deleting
+1792772961.358349 [0]         gc: gc 0x80644d900: deleting
+1792772961.358402 [0]         gc: gc 0x105288d50: deleting
+1792772961.358500 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064215c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358507 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806421698:64 0x10528e7ac:28 [ udp/127.0.0.1:7410@1(dropped) ]
+1792772961.358508 [0]    7663630: traffic-xmit (1) 112
+1792772961.358511 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806421440 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358513 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806421758:64 0x10528e7ac:28 [ udp/127.0.0.1:7412@1(dropped) ]
+1792772961.358513 [0]    7663630: traffic-xmit (1) 112
+1792772961.358515 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806421800 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358516 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064218d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7414@1(dropped) ]
+1792772961.358517 [0]    7663630: traffic-xmit (1) 112
+1792772961.358518 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806421980 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358520 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806421a58:64 0x10528e7ac:28 [ udp/127.0.0.1:7416@1(dropped) ]
+1792772961.358521 [0]    7663630: traffic-xmit (1) 112
+1792772961.358522 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806421b00 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358524 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806421bd8:64 0x10528e7ac:28 [ udp/127.0.0.1:7418@1(dropped) ]
+1792772961.358525 [0]    7663630: traffic-xmit (1) 112
+1792772961.358526 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806421c80 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358527 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806421d58:64 0x10528e7ac:28 [ udp/127.0.0.1:7420@1(dropped) ]
+1792772961.358528 [0]    7663630: traffic-xmit (1) 112
+1792772961.358529 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806421e00 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358531 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806421ed8:64 0x10528e7ac:28 [ udp/127.0.0.1:7422@1(dropped) ]
+1792772961.358532 [0]    7663630: traffic-xmit (1) 112
+1792772961.358533 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806421f80 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358534 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806422058:64 0x10528e7ac:28 [ udp/127.0.0.1:7424@1(dropped) ]
+1792772961.358535 [0]    7663630: traffic-xmit (1) 112
+1792772961.358536 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806422100 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358538 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064221d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7426@1(dropped) ]
+1792772961.358539 [0]    7663630: traffic-xmit (1) 112
+1792772961.358540 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806422280 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358542 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806422358:64 0x10528e7ac:28 [ udp/127.0.0.1:7428@1(dropped) ]
+1792772961.358542 [0]    7663630: traffic-xmit (1) 112
+1792772961.358544 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806422400 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358545 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064224d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7430@1(dropped) ]
+1792772961.358546 [0]    7663630: traffic-xmit (1) 112
+1792772961.358547 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806422580 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358549 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806422658:64 0x10528e7ac:28 [ udp/127.0.0.1:7432@1(dropped) ]
+1792772961.358549 [0]    7663630: traffic-xmit (1) 112
+1792772961.358551 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806422700 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358552 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064227d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7434@1(dropped) ]
+1792772961.358553 [0]    7663630: traffic-xmit (1) 112
+1792772961.358554 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806422880 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358556 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806422958:64 0x10528e7ac:28 [ udp/127.0.0.1:7436@1(dropped) ]
+1792772961.358557 [0]    7663630: traffic-xmit (1) 112
+1792772961.358558 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806422a00 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358559 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806422ad8:64 0x10528e7ac:28 [ udp/127.0.0.1:7438@1(dropped) ]
+1792772961.358560 [0]    7663630: traffic-xmit (1) 112
+1792772961.358562 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806422b80 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358563 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806422c58:64 0x10528e7ac:28 [ udp/127.0.0.1:7440@1(dropped) ]
+1792772961.358564 [0]    7663630: traffic-xmit (1) 112
+1792772961.358565 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806422d00 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358567 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806422dd8:64 0x10528e7ac:28 [ udp/127.0.0.1:7442@1(dropped) ]
+1792772961.358568 [0]    7663630: traffic-xmit (1) 112
+1792772961.358595 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806422e80 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358612 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806422f58:64 0x10528e7ac:28 [ udp/127.0.0.1:7444@1(dropped) ]
+1792772961.358615 [0]    7663630: traffic-xmit (1) 112
+1792772961.358618 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806423000 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358622 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064230d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7446@1(dropped) ]
+1792772961.358623 [0]    7663630: traffic-xmit (1) 112
+1792772961.358625 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806423180 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358636 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806423258:64 0x10528e7ac:28 [ udp/127.0.0.1:7448@1(dropped) ]
+1792772961.358637 [0]    7663630: traffic-xmit (1) 112
+1792772961.358639 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806423300 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358641 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064233d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7450@1(dropped) ]
+1792772961.358642 [0]    7663630: traffic-xmit (1) 112
+1792772961.358643 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806423480 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358645 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806423558:64 0x10528e7ac:28 [ udp/127.0.0.1:7452@1(dropped) ]
+1792772961.358646 [0]    7663630: traffic-xmit (1) 112
+1792772961.358647 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806423600 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358649 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064236d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7454@1(dropped) ]
+1792772961.358650 [0]    7663630: traffic-xmit (1) 112
+1792772961.358651 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806423780 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358653 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806423858:64 0x10528e7ac:28 [ udp/127.0.0.1:7456@1(dropped) ]
+1792772961.358654 [0]    7663630: traffic-xmit (1) 112
+1792772961.358655 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806423900 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358657 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064239d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7458@1(dropped) ]
+1792772961.358658 [0]    7663630: traffic-xmit (1) 112
+1792772961.358659 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806423a80 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358661 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806423b58:64 0x10528e7ac:28 [ udp/127.0.0.1:7460@1(dropped) ]
+1792772961.358662 [0]    7663630: traffic-xmit (1) 112
+1792772961.358664 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806423c00 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358666 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806423cd8:64 0x10528e7ac:28 [ udp/127.0.0.1:7462@1(dropped) ]
+1792772961.358667 [0]    7663630: traffic-xmit (1) 112
+1792772961.358668 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806423d80 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358670 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806423e58:64 0x10528e7ac:28 [ udp/127.0.0.1:7464@1(dropped) ]
+1792772961.358671 [0]    7663630: traffic-xmit (1) 112
+1792772961.358673 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806423f00 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358675 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806444018:64 0x10528e7ac:28 [ udp/127.0.0.1:7466@1(dropped) ]
+1792772961.358676 [0]    7663630: traffic-xmit (1) 112
+1792772961.358678 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064440c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358680 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806444198:64 0x10528e7ac:28 [ udp/127.0.0.1:7468@1(dropped) ]
+1792772961.358681 [0]    7663630: traffic-xmit (1) 112
+1792772961.358682 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806444240 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358685 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806444318:64 0x10528e7ac:28 [ udp/127.0.0.1:7470@1(dropped) ]
+1792772961.358686 [0]    7663630: traffic-xmit (1) 112
+1792772961.358687 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064443c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358689 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806444498:64 0x10528e7ac:28 [ udp/127.0.0.1:7472@1(dropped) ]
+1792772961.358690 [0]    7663630: traffic-xmit (1) 112
+1792772961.358691 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806444540 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358693 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806444618:64 0x10528e7ac:28 [ udp/127.0.0.1:7474@1(dropped) ]
+1792772961.358694 [0]    7663630: traffic-xmit (1) 112
+1792772961.358695 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064446c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358697 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806444798:64 0x10528e7ac:28 [ udp/127.0.0.1:7476@1(dropped) ]
+1792772961.358698 [0]    7663630: traffic-xmit (1) 112
+1792772961.358700 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806444840 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358705 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806444918:64 0x10528e7ac:28 [ udp/127.0.0.1:7478@1(dropped) ]
+1792772961.358706 [0]    7663630: traffic-xmit (1) 112
+1792772961.358708 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064449c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358710 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806444a98:64 0x10528e7ac:28 [ udp/127.0.0.1:7480@1(dropped) ]
+1792772961.358711 [0]    7663630: traffic-xmit (1) 112
+1792772961.358712 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806444b40 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358714 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806444c18:64 0x10528e7ac:28 [ udp/127.0.0.1:7482@1(dropped) ]
+1792772961.358721 [0]    7663630: traffic-xmit (1) 112
+1792772961.358722 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806444cc0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358724 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806444d98:64 0x10528e7ac:28 [ udp/127.0.0.1:7484@1(dropped) ]
+1792772961.358725 [0]    7663630: traffic-xmit (1) 112
+1792772961.358726 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806444e40 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358728 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806444f18:64 0x10528e7ac:28 [ udp/127.0.0.1:7486@1(dropped) ]
+1792772961.358729 [0]    7663630: traffic-xmit (1) 112
+1792772961.358740 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806444fc0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358744 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806445098:64 0x10528e7ac:28 [ udp/127.0.0.1:7488@1(dropped) ]
+1792772961.358745 [0]    7663630: traffic-xmit (1) 112
+1792772961.358747 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806445140 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358749 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806445218:64 0x10528e7ac:28 [ udp/127.0.0.1:7490@1(dropped) ]
+1792772961.358750 [0]    7663630: traffic-xmit (1) 112
+1792772961.358752 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064452c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358754 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806445398:64 0x10528e7ac:28 [ udp/127.0.0.1:7492@1(dropped) ]
+1792772961.358755 [0]    7663630: traffic-xmit (1) 112
+1792772961.358756 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806445440 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358758 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806445518:64 0x10528e7ac:28 [ udp/127.0.0.1:7494@1(dropped) ]
+1792772961.358759 [0]    7663630: traffic-xmit (1) 112
+1792772961.358760 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064455c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358762 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806445698:64 0x10528e7ac:28 [ udp/127.0.0.1:7496@1(dropped) ]
+1792772961.358763 [0]    7663630: traffic-xmit (1) 112
+1792772961.358764 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806445740 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358766 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806445818:64 0x10528e7ac:28 [ udp/127.0.0.1:7498@1(dropped) ]
+1792772961.358767 [0]    7663630: traffic-xmit (1) 112
+1792772961.358768 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064458c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358771 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806445998:64 0x10528e7ac:28 [ udp/127.0.0.1:7500@1(dropped) ]
+1792772961.358772 [0]    7663630: traffic-xmit (1) 112
+1792772961.358773 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806445a40 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358775 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806445b18:64 0x10528e7ac:28 [ udp/127.0.0.1:7502@1(dropped) ]
+1792772961.358776 [0]    7663630: traffic-xmit (1) 112
+1792772961.358777 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806445bc0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358779 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806445c98:64 0x10528e7ac:28 [ udp/127.0.0.1:7504@1(dropped) ]
+1792772961.358779 [0]    7663630: traffic-xmit (1) 112
+1792772961.358781 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806445d40 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358782 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806445e18:64 0x10528e7ac:28 [ udp/127.0.0.1:7506@1(dropped) ]
+1792772961.358783 [0]    7663630: traffic-xmit (1) 112
+1792772961.358785 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806445ec0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358786 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806445f98:64 0x10528e7ac:28 [ udp/127.0.0.1:7508@1(dropped) ]
+1792772961.358787 [0]    7663630: traffic-xmit (1) 112
+1792772961.358789 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806446040 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358791 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806446118:64 0x10528e7ac:28 [ udp/127.0.0.1:7510@1(dropped) ]
+1792772961.358792 [0]    7663630: traffic-xmit (1) 112
+1792772961.358793 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064461c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358795 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806446298:64 0x10528e7ac:28 [ udp/127.0.0.1:7512@1(dropped) ]
+1792772961.358815 [0]    7663630: traffic-xmit (1) 112
+1792772961.358817 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806446340 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358821 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806446418:64 0x10528e7ac:28 [ udp/127.0.0.1:7514@1(dropped) ]
+1792772961.358822 [0]    7663630: traffic-xmit (1) 112
+1792772961.358824 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064464c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358826 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806446598:64 0x10528e7ac:28 [ udp/127.0.0.1:7516@1(dropped) ]
+1792772961.358827 [0]    7663630: traffic-xmit (1) 112
+1792772961.358828 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806446640 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358830 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806446718:64 0x10528e7ac:28 [ udp/127.0.0.1:7518@1(dropped) ]
+1792772961.358831 [0]    7663630: traffic-xmit (1) 112
+1792772961.358832 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064467c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358834 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806446898:64 0x10528e7ac:28 [ udp/127.0.0.1:7520@1(dropped) ]
+1792772961.358835 [0]    7663630: traffic-xmit (1) 112
+1792772961.358837 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806446940 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358839 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806446a18:64 0x10528e7ac:28 [ udp/127.0.0.1:7522@1(dropped) ]
+1792772961.358840 [0]    7663630: traffic-xmit (1) 112
+1792772961.358841 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806446ac0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358843 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806446b98:64 0x10528e7ac:28 [ udp/127.0.0.1:7524@1(dropped) ]
+1792772961.358844 [0]    7663630: traffic-xmit (1) 112
+1792772961.358845 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806446c40 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358847 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806446d18:64 0x10528e7ac:28 [ udp/127.0.0.1:7526@1(dropped) ]
+1792772961.358847 [0]    7663630: traffic-xmit (1) 112
+1792772961.358849 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806446dc0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358850 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806446e98:64 0x10528e7ac:28 [ udp/127.0.0.1:7528@1(dropped) ]
+1792772961.358851 [0]    7663630: traffic-xmit (1) 112
+1792772961.358853 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806446f40 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358855 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806447018:64 0x10528e7ac:28 [ udp/127.0.0.1:7530@1(dropped) ]
+1792772961.358856 [0]    7663630: traffic-xmit (1) 112
+1792772961.358857 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064470c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358859 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806447198:64 0x10528e7ac:28 [ udp/127.0.0.1:7532@1(dropped) ]
+1792772961.358860 [0]    7663630: traffic-xmit (1) 112
+1792772961.358861 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806447240 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358863 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806447318:64 0x10528e7ac:28 [ udp/127.0.0.1:7534@1(dropped) ]
+1792772961.358864 [0]    7663630: traffic-xmit (1) 112
+1792772961.358865 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064473c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358867 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806447498:64 0x10528e7ac:28 [ udp/127.0.0.1:7536@1(dropped) ]
+1792772961.358868 [0]    7663630: traffic-xmit (1) 112
+1792772961.358870 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806447540 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358871 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806447618:64 0x10528e7ac:28 [ udp/127.0.0.1:7538@1(dropped) ]
+1792772961.358872 [0]    7663630: traffic-xmit (1) 112
+1792772961.358874 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064476c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358876 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806447798:64 0x10528e7ac:28 [ udp/127.0.0.1:7540@1(dropped) ]
+1792772961.358877 [0]    7663630: traffic-xmit (1) 112
+1792772961.358878 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806447840 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358880 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806447918:64 0x10528e7ac:28 [ udp/127.0.0.1:7542@1(dropped) ]
+1792772961.358881 [0]    7663630: traffic-xmit (1) 112
+1792772961.358882 [0]    7663630: xpack_addmsg 0x10528e7d0 0x8064479c0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358884 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806447a98:64 0x10528e7ac:28 [ udp/127.0.0.1:7544@1(dropped) ]
+1792772961.358885 [0]    7663630: traffic-xmit (1) 112
+1792772961.358886 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806447b40 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358888 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806447c18:64 0x10528e7ac:28 [ udp/127.0.0.1:7546@1(dropped) ]
+1792772961.358889 [0]    7663630: traffic-xmit (1) 112
+1792772961.358890 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806447cc0 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358892 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806447d98:64 0x10528e7ac:28 [ udp/127.0.0.1:7548@1(dropped) ]
+1792772961.358896 [0]    7663630: traffic-xmit (1) 112
+1792772961.358897 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806447e40 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358899 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806447f18:64 0x10528e7ac:28 [ udp/127.0.0.1:7550@1(dropped) ]
+1792772961.358900 [0]    7663630: traffic-xmit (1) 112
+1792772961.358901 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806448000 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358903 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064480d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7552@1(dropped) ]
+1792772961.358904 [0]    7663630: traffic-xmit (1) 112
+1792772961.358906 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806448180 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358908 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806448258:64 0x10528e7ac:28 [ udp/127.0.0.1:7554@1(dropped) ]
+1792772961.358909 [0]    7663630: traffic-xmit (1) 112
+1792772961.358910 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806448300 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358912 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064483d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7556@1(dropped) ]
+1792772961.358913 [0]    7663630: traffic-xmit (1) 112
+1792772961.358914 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806448480 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358916 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806448558:64 0x10528e7ac:28 [ udp/127.0.0.1:7558@1(dropped) ]
+1792772961.358917 [0]    7663630: traffic-xmit (1) 112
+1792772961.358918 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806448600 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358920 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064486d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7560@1(dropped) ]
+1792772961.358921 [0]    7663630: traffic-xmit (1) 112
+1792772961.358922 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806448780 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358924 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806448858:64 0x10528e7ac:28 [ udp/127.0.0.1:7562@1(dropped) ]
+1792772961.358925 [0]    7663630: traffic-xmit (1) 112
+1792772961.358926 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806448900 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358928 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064489d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7564@1(dropped) ]
+1792772961.358929 [0]    7663630: traffic-xmit (1) 112
+1792772961.358930 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806448a80 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358932 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806448b58:64 0x10528e7ac:28 [ udp/127.0.0.1:7566@1(dropped) ]
+1792772961.358933 [0]    7663630: traffic-xmit (1) 112
+1792772961.358935 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806448c00 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358937 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806448cd8:64 0x10528e7ac:28 [ udp/127.0.0.1:7568@1(dropped) ]
+1792772961.358938 [0]    7663630: traffic-xmit (1) 112
+1792772961.358939 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806448d80 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358941 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806448e58:64 0x10528e7ac:28 [ udp/127.0.0.1:7570@1(dropped) ]
+1792772961.358942 [0]    7663630: traffic-xmit (1) 112
+1792772961.358943 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806448f00 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358946 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806448fd8:64 0x10528e7ac:28 [ udp/127.0.0.1:7572@1(dropped) ]
+1792772961.358946 [0]    7663630: traffic-xmit (1) 112
+1792772961.358948 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806449080 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358950 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806449158:64 0x10528e7ac:28 [ udp/127.0.0.1:7574@1(dropped) ]
+1792772961.358951 [0]    7663630: traffic-xmit (1) 112
+1792772961.358952 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806449200 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358954 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064492d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7576@1(dropped) ]
+1792772961.358955 [0]    7663630: traffic-xmit (1) 112
+1792772961.358956 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806449380 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358958 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806449458:64 0x10528e7ac:28 [ udp/127.0.0.1:7578@1(dropped) ]
+1792772961.358959 [0]    7663630: traffic-xmit (1) 112
+1792772961.358960 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806449500 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358962 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064495d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7580@1(dropped) ]
+1792772961.358963 [0]    7663630: traffic-xmit (1) 112
+1792772961.358964 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806449680 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358966 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806449758:64 0x10528e7ac:28 [ udp/127.0.0.1:7582@1(dropped) ]
+1792772961.358967 [0]    7663630: traffic-xmit (1) 112
+1792772961.358968 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806449800 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358972 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x8064498d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7584@1(dropped) ]
+1792772961.358973 [0]    7663630: traffic-xmit (1) 112
+1792772961.358974 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806449980 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358976 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806449a58:64 0x10528e7ac:28 [ udp/127.0.0.1:7586@1(dropped) ]
+1792772961.358977 [0]    7663630: traffic-xmit (1) 112
+1792772961.358978 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806449b00 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358980 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806449bd8:64 0x10528e7ac:28 [ udp/127.0.0.1:7588@1(dropped) ]
+1792772961.358981 [0]    7663630: traffic-xmit (1) 112
+1792772961.358982 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806449c80 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358984 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806449d58:64 0x10528e7ac:28 [ udp/127.0.0.1:7590@1(dropped) ]
+1792772961.358985 [0]    7663630: traffic-xmit (1) 112
+1792772961.358987 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806449e00 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.358989 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x806449ed8:64 0x10528e7ac:28 [ udp/127.0.0.1:7592@1(dropped) ]
+1792772961.358989 [0]    7663630: traffic-xmit (1) 112
+1792772961.359002 [0]    7663630: xpack_addmsg 0x10528e7d0 0x806449f80 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.359005 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x80644a058:64 0x10528e7ac:28 [ udp/127.0.0.1:7594@1(dropped) ]
+1792772961.359017 [0]    7663630: traffic-xmit (1) 112
+1792772961.359022 [0]    7663630: xpack_addmsg 0x10528e7d0 0x80644a100 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.359025 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x80644a1d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7596@1(dropped) ]
+1792772961.359026 [0]    7663630: traffic-xmit (1) 112
+1792772961.359028 [0]    7663630: xpack_addmsg 0x10528e7d0 0x80644a280 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.359030 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x80644a358:64 0x10528e7ac:28 [ udp/127.0.0.1:7598@1(dropped) ]
+1792772961.359031 [0]    7663630: traffic-xmit (1) 112
+1792772961.359033 [0]    7663630: xpack_addmsg 0x10528e7d0 0x80644a400 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.359035 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x80644a4d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7600@1(dropped) ]
+1792772961.359036 [0]    7663630: traffic-xmit (1) 112
+1792772961.359037 [0]    7663630: xpack_addmsg 0x10528e7d0 0x80644a580 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.359039 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x80644a658:64 0x10528e7ac:28 [ udp/127.0.0.1:7602@1(dropped) ]
+1792772961.359040 [0]    7663630: traffic-xmit (1) 112
+1792772961.359042 [0]    7663630: xpack_addmsg 0x10528e7d0 0x80644a700 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.359044 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x80644a7d8:64 0x10528e7ac:28 [ udp/127.0.0.1:7604@1(dropped) ]
+1792772961.359045 [0]    7663630: traffic-xmit (1) 112
+1792772961.359046 [0]    7663630: xpack_addmsg 0x10528e7d0 0x80644a880 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.359048 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x80644a958:64 0x10528e7ac:28 [ udp/127.0.0.1:7606@1(dropped) ]
+1792772961.359049 [0]    7663630: traffic-xmit (1) 112
+1792772961.359050 [0]    7663630: xpack_addmsg 0x10528e7d0 0x80644aa00 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.359052 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x80644aad8:64 0x10528e7ac:28 [ udp/127.0.0.1:7608@1(dropped) ]
+1792772961.359053 [0]    7663630: traffic-xmit (1) 112
+1792772961.359054 [0]    7663630: xpack_addmsg 0x10528e7d0 0x80644ab80 0(data(0:0:0:0:#0/1)): niov 0 sz 0 => now niov 3 sz 112
+1792772961.359057 [0]    7663630: ddsi_xpack_send 112: 0x10528e7dc:20 0x80644ac58:64 0x10528e7ac:28 [ udp/192.16.1.2:1000@1(dropped) ]
+1792772961.359058 [0]    7663630: traffic-xmit (1) 112
+1792772961.359065 [0]    7663630: ddsi_udp_release_conn unicast socket 3 port 7410
+1792772961.359083 [0]    7663630: ddsi_udp_release_conn unicast socket 4 port 7411
+1792772961.359089 [0]    7663630: ddsi_udp_release_conn unicast socket 5 port 60497
+EXIT_STATUS=0

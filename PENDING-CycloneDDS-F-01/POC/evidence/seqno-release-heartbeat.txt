@@ -1,0 +1,164 @@
+1792772879.955639 [0]    7660496: config: Domain/General/MulticastRecvNetworkInterfaceAddresses/#text: preferred {}
+1792772879.955648 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface[@autodetermine]: false {}
+1792772879.955651 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface[@name]: lo0 {1}
+1792772879.955655 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface[@address]:  {}
+1792772879.955657 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface[@priority]: default {}
+1792772879.955659 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface[@prefer_multicast]: false {}
+1792772879.955661 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface[@presence_required]: true {}
+1792772879.955664 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface[@multicast]: false {1}
+1792772879.955668 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface[@allow_multicast]: default {}
+1792772879.955672 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/uc/#text: default {}
+1792772879.955675 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/mc/#text: default {}
+1792772879.955677 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/ssm/#text: default {}
+1792772879.955679 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/delivered/#text: default {}
+1792772879.955682 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/discarded/#text: default {}
+1792772879.955684 [0]    7660496: config: Domain/General/Interfaces/NetworkInterface/AddrsetCosts/redundant_psmx/#text: default {}
+1792772879.955692 [0]    7660496: config: Domain/General/AddrsetCosts/uc/#text: 2 {}
+1792772879.955695 [0]    7660496: config: Domain/General/AddrsetCosts/mc/#text: 3 {}
+1792772879.955697 [0]    7660496: config: Domain/General/AddrsetCosts/ssm/#text: 2 {}
+1792772879.955699 [0]    7660496: config: Domain/General/AddrsetCosts/delivered/#text: -1 {}
+1792772879.955701 [0]    7660496: config: Domain/General/AddrsetCosts/discarded/#text: 1 {}
+1792772879.955703 [0]    7660496: config: Domain/General/AddrsetCosts/redundant_psmx/#text: 0 {}
+1792772879.955704 [0]    7660496: config: Domain/General/ExternalNetworkAddress/#text: auto {}
+1792772879.955706 [0]    7660496: config: Domain/General/ExternalNetworkMask/#text: 0.0.0.0 {}
+1792772879.955708 [0]    7660496: config: Domain/General/AllowMulticast/#text: false {1}
+1792772879.955711 [0]    7660496: config: Domain/General/MulticastTimeToLive/#text: 32 {}
+1792772879.955713 [0]    7660496: config: Domain/General/DontRoute/#text: false {}
+1792772879.955715 [0]    7660496: config: Domain/General/Transport/#text: udp {}
+1792772879.955717 [0]    7660496: config: Domain/General/EnableMulticastLoopback/#text: true {}
+1792772879.955719 [0]    7660496: config: Domain/General/MaxMessageSize/#text: 14720 B {}
+1792772879.955721 [0]    7660496: config: Domain/General/MaxRexmitMessageSize/#text: 1456 B {}
+1792772879.955723 [0]    7660496: config: Domain/General/FragmentSize/#text: 1344 B {}
+1792772879.955724 [0]    7660496: config: Domain/General/RedundantNetworking/#text: false {}
+1792772879.955726 [0]    7660496: config: Domain/General/EntityAutoNaming/#text: empty {}
+1792772879.955729 [0]    7660496: config: Domain/General/EntityAutoNaming[@seed]: 1348625731 3130443476 1409595103 4147100526 1266491047 3127011972 581295870 540084842 {}
+1792772879.955731 [0]    7660496: config: Domain/Sizing/ReceiveBufferSize/#text: 1 MiB {}
+1792772879.955733 [0]    7660496: config: Domain/Sizing/ReceiveBufferChunkSize/#text: 128 KiB {}
+1792772879.955735 [0]    7660496: config: Domain/Compatibility/StandardsConformance/#text: lax {}
+1792772879.955737 [0]    7660496: config: Domain/Compatibility/ExplicitlyPublishQosSetToDefault/#text: false {}
+1792772879.955739 [0]    7660496: config: Domain/Compatibility/ManySocketsMode/#text: single {}
+1792772879.955756 [0]    7660496: config: Domain/Compatibility/AssumeRtiHasPmdEndpoints/#text: false {}
+1792772879.955759 [0]    7660496: config: Domain/Compatibility/ProtocolVersion/#text: 2.5 {}
+1792772879.955762 [0]    7660496: config: Domain/Compatibility/AllowInvalidTryConstruct/#text: false {}
+1792772879.955763 [0]    7660496: config: Domain/Compatibility/IgnoreTypeInformation/#text:  {}
+1792772879.955766 [0]    7660496: config: Domain/Discovery/Tag/#text:  {}
+1792772879.955767 [0]    7660496: config: Domain/Discovery/ExternalDomainId/#text: 0 {}
+1792772879.955770 [0]    7660496: config: Domain/Discovery/DSGracePeriod/#text: 30 s {}
+1792772879.955772 [0]    7660496: config: Domain/Discovery/Peers[@AddLocalhost]: true {1}
+1792772879.955774 [0]    7660496: config: Domain/Discovery/ParticipantIndex/#text: -3 {}
+1792772879.955776 [0]    7660496: config: Domain/Discovery/MaxAutoParticipantIndex/#text: 99 {}
+1792772879.955778 [0]    7660496: config: Domain/Discovery/SPDPMulticastAddress/#text: 239.255.0.1 {}
+1792772879.955780 [0]    7660496: config: Domain/Discovery/SPDPInterval/#text: default {}
+1792772879.955782 [0]    7660496: config: Domain/Discovery/DefaultMulticastAddress/#text: auto {}
+1792772879.955783 [0]    7660496: config: Domain/Discovery/InitialLocatorPruneDelay/#text: 30 s {}
+1792772879.955785 [0]    7660496: config: Domain/Discovery/DiscoveredLocatorPruneDelay/#text: 1 min {}
+1792772879.955787 [0]    7660496: config: Domain/Discovery/Ports/Base/#text: 7400 {}
+1792772879.955789 [0]    7660496: config: Domain/Discovery/Ports/DomainGain/#text: 250 {}
+1792772879.955791 [0]    7660496: config: Domain/Discovery/Ports/ParticipantGain/#text: 2 {}
+1792772879.955793 [0]    7660496: config: Domain/Discovery/Ports/MulticastMetaOffset/#text: 0 {}
+1792772879.955795 [0]    7660496: config: Domain/Discovery/Ports/UnicastMetaOffset/#text: 10 {}
+1792772879.955797 [0]    7660496: config: Domain/Discovery/Ports/MulticastDataOffset/#text: 1 {}
+1792772879.955799 [0]    7660496: config: Domain/Discovery/Ports/UnicastDataOffset/#text: 11 {}
+1792772879.955801 [0]    7660496: config: Domain/Discovery/EnableTopicDiscoveryEndpoints/#text: false {}
+1792772879.955802 [0]    7660496: config: Domain/Discovery/LeaseDuration/#text: 10 s {}
+1792772879.955808 [0]    7660496: config: Domain/Tracing/Category/#text: fatal,error,warning,info,config {1}
+1792772879.955811 [0]    7660496: config: Domain/Tracing/OutputFile/#text: stderr {1}
+1792772879.955813 [0]    7660496: config: Domain/Tracing/AppendToFile/#text: false {}
+1792772879.955814 [0]    7660496: config: Domain/Tracing/PacketCaptureFile/#text:  {}
+1792772879.955816 [0]    7660496: config: Domain/Internal/DeliveryQueueMaxSamples/#text: 256 {}
+1792772879.955818 [0]    7660496: config: Domain/Internal/PrimaryReorderMaxSamples/#text: 128 {}
+1792772879.955820 [0]    7660496: config: Domain/Internal/SecondaryReorderMaxSamples/#text: 128 {}
+1792772879.955822 [0]    7660496: config: Domain/Internal/DefragUnreliableMaxSamples/#text: 4 {}
+1792772879.955823 [0]    7660496: config: Domain/Internal/DefragReliableMaxSamples/#text: 16 {}
+1792772879.955825 [0]    7660496: config: Domain/Internal/BuiltinEndpointSet/#text: writers {}
+1792772879.955827 [0]    7660496: config: Domain/Internal/MeasureHbToAckLatency/#text: false {}
+1792772879.955829 [0]    7660496: config: Domain/Internal/SynchronousDeliveryPriorityThreshold/#text: 0 {}
+1792772879.955831 [0]    7660496: config: Domain/Internal/SynchronousDeliveryLatencyBound/#text: inf {}
+1792772879.955832 [0]    7660496: config: Domain/Internal/MaxParticipants/#text: 0 {}
+1792772879.955834 [0]    7660496: config: Domain/Internal/AccelerateRexmitBlockSize/#text: 0 {}
+1792772879.955837 [0]    7660496: config: Domain/Internal/RetransmitMerging/#text: never {}
+1792772879.955839 [0]    7660496: config: Domain/Internal/RetransmitMergingPeriod/#text: 5 ms {}
+1792772879.955841 [0]    7660496: config: Domain/Internal/HeartbeatInterval/#text: 100 ms {}
+1792772879.955843 [0]    7660496: config: Domain/Internal/HeartbeatInterval[@min]: 5 ms {}
+1792772879.955845 [0]    7660496: config: Domain/Internal/HeartbeatInterval[@minsched]: 20 ms {}
+1792772879.955846 [0]    7660496: config: Domain/Internal/HeartbeatInterval[@max]: 8 s {}
+1792772879.955862 [0]    7660496: config: Domain/Internal/MaxQueuedRexmitBytes/#text: 512 KiB {}
+1792772879.955866 [0]    7660496: config: Domain/Internal/MaxQueuedRexmitMessages/#text: 200 {}
+1792772879.955868 [0]    7660496: config: Domain/Internal/WriterLingerDuration/#text: 1 s {}
+1792772879.955870 [0]    7660496: config: Domain/Internal/SocketReceiveBufferSize[@min]: default {}
+1792772879.955872 [0]    7660496: config: Domain/Internal/SocketReceiveBufferSize[@max]: default {}
+1792772879.955874 [0]    7660496: config: Domain/Internal/SocketSendBufferSize[@min]: 64 KiB {}
+1792772879.955876 [0]    7660496: config: Domain/Internal/SocketSendBufferSize[@max]: default {}
+1792772879.955878 [0]    7660496: config: Domain/Internal/NackDelay/#text: 100 ms {}
+1792772879.955880 [0]    7660496: config: Domain/Internal/AckDelay/#text: 10 ms {}
+1792772879.955882 [0]    7660496: config: Domain/Internal/AutoReschedNackDelay/#text: 3 s {}
+1792772879.955884 [0]    7660496: config: Domain/Internal/PreEmptiveAckDelay/#text: 10 ms {}
+1792772879.955886 [0]    7660496: config: Domain/Internal/SquashParticipants/#text: false {}
+1792772879.955887 [0]    7660496: config: Domain/Internal/SPDPResponseMaxDelay/#text: 0 s {}
+1792772879.955889 [0]    7660496: config: Domain/Internal/LateAckMode/#text: false {}
+1792772879.955891 [0]    7660496: config: Domain/Internal/RetryOnRejectBestEffort/#text: false {}
+1792772879.955893 [0]    7660496: config: Domain/Internal/GenerateKeyhash/#text: false {}
+1792772879.955895 [0]    7660496: config: Domain/Internal/MaxSampleSize/#text: 2147483647 B {}
+1792772879.955897 [0]    7660496: config: Domain/Internal/LivelinessMonitoring/#text: false {}
+1792772879.955899 [0]    7660496: config: Domain/Internal/LivelinessMonitoring[@StackTraces]: true {}
+1792772879.955901 [0]    7660496: config: Domain/Internal/LivelinessMonitoring[@Interval]: 1 s {}
+1792772879.955902 [0]    7660496: config: Domain/Internal/MonitorPort/#text: -1 {}
+1792772879.955904 [0]    7660496: config: Domain/Internal/PrioritizeRetransmit/#text: true {}
+1792772879.955906 [0]    7660496: config: Domain/Internal/UseMulticastIfMreqn/#text: 0 {}
+1792772879.955908 [0]    7660496: config: Domain/Internal/RediscoveryBlacklistDuration/#text: 0 s {}
+1792772879.955910 [0]    7660496: config: Domain/Internal/RediscoveryBlacklistDuration[@enforce]: false {}
+1792772879.955912 [0]    7660496: config: Domain/Internal/MultipleReceiveThreads/#text: default {}
+1792772879.955914 [0]    7660496: config: Domain/Internal/MultipleReceiveThreads[@maxretries]: 4294967295 {}
+1792772879.955916 [0]    7660496: config: Domain/Internal/Test/XmitLossiness/#text: 0 {}
+1792772879.955918 [0]    7660496: config: Domain/Internal/Watermarks/WhcLow/#text: 1 KiB {}
+1792772879.955920 [0]    7660496: config: Domain/Internal/Watermarks/WhcHigh/#text: 500 KiB {}
+1792772879.955922 [0]    7660496: config: Domain/Internal/Watermarks/WhcHighInit/#text: 30 KiB {}
+1792772879.955928 [0]    7660496: config: Domain/Internal/Watermarks/WhcAdaptive/#text: true {}
+1792772879.955931 [0]    7660496: config: Domain/Internal/BurstSize/MaxRexmit/#text: 1 MiB {}
+1792772879.955932 [0]    7660496: config: Domain/Internal/BurstSize/MaxInitTransmit/#text: 4294967295 {}
+1792772879.955935 [0]    7660496: config: Domain/Internal/BurstSize/MaxFragsRexmitSample/#text: 1 {}
+1792772879.955936 [0]    7660496: config: Domain/Internal/ExtendedPacketInfo/#text: default {}
+1792772879.955938 [0]    7660496: config: Domain/Internal/EnableExpensiveChecks/#text:  [ignored] {}
+1792772879.955940 [0]    7660496: config: Domain/SSL/Enable/#text: false {}
+1792772879.955942 [0]    7660496: config: Domain/SSL/CertificateVerification/#text: true {}
+1792772879.955944 [0]    7660496: config: Domain/SSL/VerifyClient/#text: true {}
+1792772879.955946 [0]    7660496: config: Domain/SSL/SelfSignedCertificates/#text: false {}
+1792772879.955948 [0]    7660496: config: Domain/SSL/KeystoreFile/#text: keystore {}
+1792772879.955950 [0]    7660496: config: Domain/SSL/KeyPassphrase/#text: secret {}
+1792772879.955951 [0]    7660496: config: Domain/SSL/Ciphers/#text: ALL:!ADH:!LOW:!EXP:!MD5:@STRENGTH {}
+1792772879.955953 [0]    7660496: config: Domain/SSL/EntropyFile/#text:  {}
+1792772879.955955 [0]    7660496: config: Domain/SSL/MinimumTLSVersion/#text: 1.3 {}
+1792772879.955957 [0]    7660496: config: Domain[@Id]: 0 {1}
+1792772879.956567 [0]    7660496: started at 1792772879.06955964 -- 2026-10-24 00:27:59+08:00
+1792772879.956571 [0]    7660496: Version: CycloneDDS 11.0.1 e54e991 
+1792772879.956588 [0]    7660496: udp initialized
+1792772879.956851 [0]    7660496: interfaces: lo0 udp/127.0.0.1(q1) en0 wireless udp/192.168.31.140(q9) utun5 udp/198.18.0.1(q9)
+1792772879.956871 [0]    7660496: disabling multicast on interface lo0.selected interfaces: lo0 (index 1 priority 2 mc {})
+1792772879.956873 [0]    7660496: addrset costs:
+1792772879.956874 [0]    7660496:   lo0: uc 2 mc 3 ssm 2 delivered -1 discarded 1 redundant_psmx 0
+1792772879.956923 [0]    7660496: ownip: udp/127.0.0.1
+1792772879.956926 [0]    7660496: extmask: invalid/0 (not applicable)
+1792772879.956927 [0]    7660496: SPDP MC: udp/239.255.0.1
+1792772879.956938 [0]    7660496: default MC: udp/239.255.0.1
+1792772879.956939 [0]    7660496: SSM support included
+1792772879.957055 [0]    7660496: rtps_init: trying to find a free participant index
+1792772879.957070 [0]    7660496: socket receive buffer size set to 1048576 bytes
+1792772879.957073 [0]    7660496: socket send buffer size set to 65536 bytes
+1792772879.957204 [0]    7660496: socket receive buffer size set to 1048576 bytes
+1792772879.957210 [0]    7660496: socket send buffer size set to 65536 bytes
+1792772879.957236 [0]    7660496: rtps_init: uc ports: disc 7410 data 7411
+1792772879.957239 [0]    7660496: rtps_init: domainid 0 participantid 1
+1792772879.957241 [0]    7660496: Unicast Ports: discovery 7410 data 7411
+1792772879.957248 [0]    7660496: socket receive buffer size set to 1048576 bytes
+1792772879.957251 [0]    7660496: socket send buffer size set to 65536 bytes
+1792772879.957274 [0]    7660496: interface lo0: transmit port 56200
+1792772879.957314 [0]    7660496: adding self (udp/127.0.0.1)
+1792772879.957364 [0]    7660496: add_peer_address: add udp/127.0.0.1:7410 ... :7608 (prune delay 30000000000)
+STATE initial last_seq=0 last_fragnum=4294967295 have_seen_heartbeat=0 reorder_next=1 reliable_readers=1
+INJECT kind=heartbeat seq=18446744073709551615
+1792772879.957879 [0]    7660496: ddsi_reorder_nackmap: incorrect max sequence number supplied (maxseq 18446744073709551615 base 1)
+STATE after_high last_seq=18446744073709551615 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=1 reliable_readers=1
+INJECT kind=heartbeat seq=1 followup=true
+STATE after_valid_followup last_seq=18446744073709551615 last_fragnum=4294967295 have_seen_heartbeat=1 reorder_next=1 reliable_readers=1
+1792772879.957900 [0]        tev: ddsi_reorder_nackmap: incorrect max sequence number supplied (maxseq 18446744073709551615 base 1)
+EXIT_STATUS=0
