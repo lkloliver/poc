@@ -1,0 +1,16 @@
+input buffer: 16765 bytes, handshake data at offset 13
+CertificateRequest: 16198 bytes, CA name list 16186 bytes; the list ends at offset 16211, the name walk reads at offset 16765
+handshake step ok
+handshake step ok
+handshake step ok
+handshake step ok
+handshake step ok
+handshake step ok
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 mbedtls_asn1_get_tag tf-psa-crypto/utilities/asn1parse.c:69:9
+    #1 x509_get_attr_type_value library/x509.c:433:16
+    #2 mbedtls_x509_get_name library/x509.c:538:24
+    #3 ssl_parse_certificate_request library/ssl_tls12_client.c:2300:13
+    #4 mbedtls_ssl_handshake_client_step library/ssl_tls12_client.c:2982:19
+ is located 0 bytes after 16765-byte region

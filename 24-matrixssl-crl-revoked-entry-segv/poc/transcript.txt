@@ -1,0 +1,16 @@
+== control: crl_revoked_ok.der
+psX509ParseCRL -> 0
+returned without a sanitizer report
+
+== crl_revoked_wrap_loop.der
+ERROR: AddressSanitizer: SEGV
+The signal is caused by a READ memory access.
+    #0 getAsnSequence32 crypto/keyformat/asn1.c:197:28
+    #1 psX509ParseCRL crypto/keyformat/crl.c:1079:21
+
+== crl_revoked_wrap_ext.der
+ERROR: AddressSanitizer: SEGV
+The signal is caused by a READ memory access.
+    #0 getExplicitExtensions crypto/keyformat/x509.c:4130:9
+    #1 psX509ParseCRL crypto/keyformat/crl.c:1148:13
+

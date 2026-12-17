@@ -1,0 +1,15 @@
+== - - cert_no_end.pem
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1067
+    #0 psPemCertBufToList crypto/keyformat/pem_decode_mem.c:331:39
+    #1 psX509ParseCertData crypto/keyformat/x509.c:253:11
+    #2 matrixSslAddTrustAnchors matrixssl/matrixsslKeys.c:128:15
+is located 0 bytes after 1077-byte region
+
+== a complete PEM certificate in a heap block of exactly its size, handed to psPemTryDecode
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1104
+    #0 psPemCheckOk crypto/keyformat/pem_decode_mem.c:91:23
+    #1 psPemTryDecode crypto/keyformat/pem_decode_mem.c:52:13
+is located 0 bytes after 1103-byte region
+

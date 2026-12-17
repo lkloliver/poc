@@ -1,0 +1,13 @@
+== control: the handshake continues
+client exit status 0
+SUCCESS: Validated cert for: 127.0.0.1.
+
+== a CertificateRequest with 8000 signature algorithms
+client exit status 1
+ERROR: AddressSanitizer: heap-buffer-overflow
+WRITE of size 2
+    #0 parseCertificateRequest matrixssl/hsDecode.c:2566:47
+    #1 parseSSLHandshake matrixssl/sslDecode.c:2911:14
+    #2 matrixSslDecodeTls12AndBelow matrixssl/sslDecode.c:1500:14
+is located 0 bytes after 8080-byte region
+

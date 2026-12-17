@@ -1,0 +1,93 @@
+== control: the handshake continues
+client exit status 0
+SUCCESS: Validated cert for: 127.0.0.1.
+
+== control: a well-formed stapled OCSP response is parsed
+client exit status 0
+SUCCESS: Validated cert for: 127.0.0.1.
+
+== control: a certificate that ends after its public key, sent in one record, is rejected
+client exit status 0
+0 bytes received
+
+== CertificateRequest: the CA name list declares the length of its only entry
+client exit status 1
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 parseCertificateRequest matrixssl/hsDecode.c:2603:23
+    #1 parseSSLHandshake matrixssl/sslDecode.c:2911:14
+    #2 matrixSslDecodeTls12AndBelow matrixssl/sslDecode.c:1500:14
+is located 0 bytes after 1076-byte region
+
+== ServerHello: an empty ec_point_formats extension at the end
+client exit status 1
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 ServerHelloExt matrixssl/extDecode.c:1227:13
+    #1 parseServerHelloExtensions matrixssl/extDecode.c:1005:19
+    #2 parseServerHello matrixssl/hsDecode.c:1765:14
+is located 0 bytes after 59-byte region
+
+== Certificate: the list declares three bytes more than it holds
+client exit status 1
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 parseCertificate matrixssl/hsDecode.c:2992:19
+    #1 parseSSLHandshake matrixssl/sslDecode.c:2775:14
+    #2 matrixSslDecodeTls12AndBelow matrixssl/sslDecode.c:1500:14
+is located 0 bytes after 825-byte region
+
+== Certificate: a certificate that ends after its public key
+client exit status 1
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 parse_single_cert crypto/keyformat/x509.c:1083:9
+    #1 psX509ParseCert crypto/keyformat/x509.c:1488:14
+    #2 parseCertificate matrixssl/hsDecode.c:3010:25
+is located 0 bytes after 456-byte region
+
+== CertificateStatus: the signature BIT STRING is empty
+client exit status 1
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 ocspParseBasicResponse crypto/keyformat/x509.c:6829:9
+    #1 psOcspParseResponse crypto/keyformat/x509.c:7000:19
+    #2 parseCertificateStatus matrixssl/hsDecode.c:2343:10
+is located 0 bytes after 239-byte region
+
+== CertificateStatus: the signature BIT STRING is missing
+client exit status 1
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 ocspParseBasicResponse crypto/keyformat/x509.c:6818:9
+    #1 psOcspParseResponse crypto/keyformat/x509.c:7000:19
+    #2 parseCertificateStatus matrixssl/hsDecode.c:2343:10
+is located 0 bytes after 237-byte region
+
+== CertificateStatus: the BIT STRING is 03 00 00
+client exit status 1
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 ocspParseBasicResponse crypto/keyformat/x509.c:6845:13
+    #1 psOcspParseResponse crypto/keyformat/x509.c:7000:19
+    #2 parseCertificateStatus matrixssl/hsDecode.c:2343:10
+Address is a wild pointer
+
+== CertificateStatus: the response has no response OCTET STRING
+client exit status 1
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 psOcspParseResponse crypto/keyformat/x509.c:6976:14
+    #1 parseCertificateStatus matrixssl/hsDecode.c:2343:10
+    #2 parseSSLHandshake matrixssl/sslDecode.c:2789:14
+is located 0 bytes after 28-byte region
+
+== CertificateStatus: the responseStatus is an empty ENUMERATED
+client exit status 1
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 getAsnEnumerated crypto/keyformat/asn1.c:306:9
+    #1 psOcspParseResponse crypto/keyformat/x509.c:6920:9
+    #2 parseCertificateStatus matrixssl/hsDecode.c:2343:10
+is located 0 bytes after 12-byte region
+

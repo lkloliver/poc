@@ -1,0 +1,20 @@
+== control: ctl_digest20.p12
+matrixSslLoadPkcs12Mem -> -41
+returned without a sanitizer report
+
+== ovf_digest40.p12
+ERROR: AddressSanitizer: stack-buffer-overflow
+WRITE of size 40
+    #0 psPkcs12ParseMem crypto/keyformat/pkcs.c:1553:9
+    #1 matrixSslLoadPkcs12Mem matrixssl/matrixsslKeys.c:928:10
+is located in stack of thread T0 at offset 1200 in frame
+    [1168, 1200) 'digest' (line 1442)
+
+== ovf_digest16384.p12
+ERROR: AddressSanitizer: stack-buffer-overflow
+WRITE of size 16384
+    #0 psPkcs12ParseMem crypto/keyformat/pkcs.c:1553:9
+    #1 matrixSslLoadPkcs12Mem matrixssl/matrixsslKeys.c:928:10
+is located in stack of thread T0 at offset 1200 in frame
+    [1168, 1200) 'digest' (line 1442)
+

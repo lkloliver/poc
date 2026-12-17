@@ -1,0 +1,15 @@
+== - - overlap.pem
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 psBase64decode crypto/keyformat/base64.c:84:13
+    #1 psPemCertBufToList crypto/keyformat/pem_decode_mem.c:374:14
+    #2 psX509ParseCertData crypto/keyformat/x509.c:253:11
+is located 0 bytes after 81-byte region
+
+== the same text handed to psPemCertBufToList
+ERROR: AddressSanitizer: heap-buffer-overflow
+READ of size 1
+    #0 psBase64decode crypto/keyformat/base64.c:84:13
+    #1 psPemCertBufToList crypto/keyformat/pem_decode_mem.c:374:14
+is located 0 bytes after 81-byte region
+
