@@ -1,0 +1,3 @@
+- insert:
+    - id: workspace-changes
+      name: '@deepseek-ai/dsh-workspace-changes'
